@@ -2,12 +2,14 @@
 
 **[Play Runway Realistic](https://xasmodeanx.github.io/runway-realistic/)**
 
-Dress for the theme and see how your look scores against a computer rival. Tap an item or use the left and right arrow keys. You can take your time.
+Dress for the event at the top of the runway. Pick one of five cards by tapping it or pressing 1–5. The arrow keys choose the first and last cards. Take your time.
 
-- Each matching piece earns 20 points. Score 100 to dance, open a prize box and unlock the next level. A perfect tie counts.
-- Beat your rival to earn five gems, even if you need to try the level again.
+- Any hairstyle works. At least two choices fit each step. Mix pieces from different looks. A petal skirt works for both Princess Party and Fairy Forest.
+- Each piece that fits earns 20 points. Check **My score** after your run for a breakdown. Get 100 to launch into a victory dance, open a prize box and unlock the next level. A perfect tie counts.
+- Beat your computer rival to earn five gems, even if you need to try the level again. Rivals can score 100, but never twice in a row.
 - Spend gems on profile outfits in the shop or choose an advantage before the first pick. You can always play for free.
-- Hatch a magical pet to get one hint per run.
+- Watch the egg shake and crack, then meet your pet. Use **Pet hint** once per run after choosing your hair.
+- With reduced motion enabled, the game shows the result immediately. Choose **Play dance** or **Replay hatch** to watch the animation.
 
 ## Saving and offline play
 

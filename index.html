@@ -43,19 +43,6 @@ aside { position:absolute; top:31%; left:71%; transform:translateX(-50%); displa
 .picker,.results { position:absolute; left:50%; bottom:4.4%; width:min(850px,86vw,106vh); transform:translateX(-50%); text-align:center }
 .picker h2 { font:900 clamp(21px,3.3vh,38px)/1.1 system-ui; letter-spacing:-.035em; text-shadow:0 .095em #57206b; -webkit-text-stroke:.17em #592073; paint-order:stroke fill; margin:.25em 0 .52em }
 h2 span { font-size:.6em; vertical-align:middle; margin-left:6px; background:#64207f; padding:3px 10px; border-radius:40px; letter-spacing:1px; -webkit-text-stroke:0 }
-.progress { display:flex; justify-content:center; gap:5px }
-.progress b { height:9px; width:clamp(25px,4vw,48px); border-radius:10px; background:#64257696; border:1.5px solid white }
-.progress .current { background:#ffda4a; box-shadow:0 0 12px yellow }
-.progress .filled { background:#51ffcf }
-.options { display:flex; gap:clamp(16px,2.5vw,36px) }
-.pick { flex:1; position:relative; color:var(--ink); background:linear-gradient(165deg,#fff 21%,#ffe0f5); border:4px solid white; border-radius:32px; box-shadow:0 0 0 4px #ef4499,0 9px 0 4px #ac206f,0 20px 16px #460d7555,inset 0 -5px 0 #ffc7e5; font:900 clamp(18px,min(3vh,2.1vw),30px)/1.08 system-ui; letter-spacing:-.04em; height:14.3vh; min-width:0; padding:2px 4%; gap:3%; text-align:left }
-.pick:nth-child(2) { background:linear-gradient(165deg,#fff 21%,#e6deff); box-shadow:0 0 0 4px #a669f6,0 9px 0 4px #6a29bc,0 20px 16px #460d7555,inset 0 -5px 0 #dbbaff }
-.piece { height:99%; width:40%; flex:none; filter:drop-shadow(0 3px 1px #a3417938) }
-.pick svg { width:100%; height:100% }
-.arrow { position:absolute; width:1.9em; height:1.9em; left:-.98em; background:#fa489a; border:3px solid white; border-radius:50%; box-shadow:0 4px #b32777; padding:.25em }
-.pick:nth-child(2) .arrow { left:auto; right:-.98em; background:#9663f4; box-shadow:0 4px #6726b7 }
-.pick.match { background:#efffc7; box-shadow:0 0 0 5px gold,0 0 25px yellow }
-.pick small { display:block; color:#407002; margin-top:4px }
 #spoken { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(100%) }
 #notice,#alert,.warning { position:absolute; top:18%; left:50%; transform:translateX(-50%); background:#452175; color:white; border-radius:16px; padding:6px 14px; z-index:6; width:max-content; max-width:93vw; text-align:center; pointer-events:none }
 #notice:empty,#alert:empty { display:none }
@@ -110,14 +97,14 @@ dialog [role=status]:not(:empty) { margin-top:12px }
 .won .arm1 { transform:rotate(48deg) }
 .won .leg1 { transform:rotate(16deg) }
 .celebrate .hero { z-index:3 }
-.celebrate .theme { animation:clearstage 1.18s }
+.celebrate .theme { animation:clearstage 1.55s }
 @keyframes clearstage { 16%,80% { opacity:0 } }
 .won .rival .arm0,.won .rival .arm1,.won .rival .leg1 { transform:none }
-.celebrate .hero>svg { animation:launch 1.18s both }
-.celebrate .hero .body { transform-origin:100px 285px; animation:groove .4s 1.18s infinite alternate ease-in-out }
-.celebrate .hero .head { animation:nod .4s 1.18s infinite alternate }
-.celebrate .hero .arm0,.celebrate .hero .arm1 { animation:wave .4s 1.18s infinite alternate }
-.celebrate .hero .leg1,.celebrate .hero .leg0 { animation:kick .4s 1.18s infinite alternate }
+.celebrate .hero>svg { animation:launch 1.55s both }
+.celebrate .hero .body { transform-origin:100px 285px; animation:groove .4s 1.55s infinite alternate ease-in-out }
+.celebrate .hero .head { animation:nod .4s 1.55s infinite alternate }
+.celebrate .hero .arm0,.celebrate .hero .arm1 { animation:wave .4s 1.55s infinite alternate }
+.celebrate .hero .leg1,.celebrate .hero .leg0 { animation:kick .4s 1.55s infinite alternate }
 .celebrate .hero .arm1,.celebrate .hero .leg0 { animation-direction:alternate-reverse }
 .confetti { position:absolute; inset:0; pointer-events:none }
 .confetti i { position:absolute; width:10px; height:18px; top:-4%; border-radius:3px; animation:fall 3s ease-in both }
@@ -127,7 +114,7 @@ dialog [role=status]:not(:empty) { margin-top:12px }
 @keyframes float { to { transform:translate(-50%,-18%) rotate(8deg) } }
 @keyframes twinkle { to { opacity:.15 } }
 @keyframes sidestep { 45% { transform:translate(var(--side,-20%), -5%) } }
-@keyframes launch { 12% { transform:translateY(5%) scaleY(.9) } 40%,52% { transform:translateY(-50%) rotate(-10deg) scale(.85) } 86% { transform:translateY(3%) scaleY(.93) } 100% { transform:none } }
+@keyframes launch { 12% { transform:translateY(5%) scaleY(.9) } 40%,52% { transform:translateY(-46%) rotate(-10deg) scale(.85) } 86% { transform:translateY(3%) scaleY(.93) } 100% { transform:none } }
 @keyframes groove { from { transform:rotate(-8deg) } to { transform:rotate(8deg) scaleY(.95) } }
 @keyframes nod { from { transform:rotate(10deg) } to { transform:rotate(-9deg) } }
 @keyframes wave { from { transform:rotate(8deg) } to { transform:rotate(118deg) } }
@@ -157,7 +144,6 @@ dialog [role=status]:not(:empty) { margin-top:12px }
   aside { left:84% }
   .badge { white-space:normal; text-align:center; font-size:13px }
   #notice { top:22%; font-size:13px }
-  .pick { padding:2px 3% }
   .finished .hero { height:min(42%,54vw) }
 }
 @media(max-width:650px) {
@@ -171,9 +157,6 @@ dialog [role=status]:not(:empty) { margin-top:12px }
   .theme { top:max(9%,62px) }
   h1 { font-size:min(6.6vw,3.7vh) }
   .picker { bottom:4%; width:90% }
-  .pick { flex-direction:column; gap:0; font-size:clamp(14px,4.1vw,23px); height:17vh; text-align:center; line-height:1.05; border-radius:21px; padding:0 2px 6px }
-  .piece { width:80%; height:68% }
-  .pick .arrow { font-size:14px; top:38%; padding:3px }
   .picker h2 { font-size:21px; margin-bottom:14px }
   .rival { left:14%; height:26vw; bottom:46% }
   .rival span { font-size:12px; padding:3px 6px }
@@ -208,18 +191,88 @@ dialog [role=status]:not(:empty) { margin-top:12px }
 @media(max-height:479px) {
   body { overflow:auto }
   main,#scene { min-height:520px }
-  .pick { min-height:76px }
+}
+/* Five choices. Keep each label with its item and its number key. */
+.picker { width:min(1040px,94vw); bottom:3% }
+.picker h2 { margin:0 0 5px }
+.guide { display:inline-block; border-radius:20px; background:#532075; padding:4px 12px; font-size:clamp(13px,1.9vh,18px); margin-bottom:12px }
+.options { display:flex; justify-content:center; gap:clamp(8px,1.2vw,16px) }
+.pick { position:relative; flex:1; min-width:0; padding:4px 4px 7px; gap:3px; height:clamp(95px,17vh,190px); flex-direction:column; text-align:center; color:var(--ink); background:linear-gradient(160deg,#fff 22%,#ffdcf0); border-radius:22px; border:3px solid white; box-shadow:0 0 0 2px #fb5598,0 6px 0 2px #b5237f,0 12px 12px #5d1d7960; font:900 clamp(13px,1.36vw,20px)/1.08 system-ui; letter-spacing:-.025em }
+.pick:nth-child(even) { background:linear-gradient(160deg,#fff 22%,#e4d7ff); box-shadow:0 0 0 2px #a572fa,0 6px 0 2px #772bb8,0 12px 12px #5d1d7960 }
+.piece { height:72%; width:76%; min-height:0; filter:drop-shadow(0 2px 1px #a3417938) }
+.pick svg { width:100%; height:100% }
+.number { position:absolute; z-index:1; left:3px; top:3px; border-radius:50%; background:#671989; font-size:.85em; color:white; width:1.5em; line-height:1.5 }
+.pick.match { background:#f1ffca; box-shadow:0 0 0 3px gold,0 4px 14px gold }
+.pick small { display:block; color:#355c08 }
+.running .hero { bottom:31%; height:49% }
+.scoreline { text-align:left; background:#f1e4fc; border-radius:14px; margin:6px 0; padding:9px 14px }
+.scoreline b { display:inline-block; min-width:72% }
+.scoreline small { display:block; font-size:14px; color:#892258 }
+.finished .actions button { padding:8px 10px; font-size:15px }
+.celebrate .theme,.celebrate .rival,.celebrate aside,.celebrate .pet,.celebrate header { display:none }
+.celebrate .hero { height:50%; bottom:26% }
+.celebrate .hero:after { content:''; position:absolute; width:175%; height:110%; bottom:0; left:-37.5%; background:radial-gradient(ellipse,#fff9aef2,transparent 70%); z-index:-1 }
+.encore { position:absolute; text-align:center; bottom:4%; left:50%; transform:translateX(-50%); width:90%; z-index:5 }
+.encore h2 { color:#fff895; font:1000 clamp(34px,7vh,76px)/1 system-ui; text-shadow:0 5px #912075; -webkit-text-stroke:.12em #562372; paint-order:stroke fill }
+.encore p { font:900 clamp(18px,3vh,36px) system-ui; margin:5px 0 12px; text-shadow:0 2px #741758 }
+.nursery { background:radial-gradient(ellipse at 50% 28%,#ad71ed,#57218c 60%,#380f70); color:white; border:3px solid #f6c7ff; padding:24px 18px }
+.nursery h2 { font-size:clamp(22px,4vh,34px); color:#fff7ad; outline:none; letter-spacing:-.04em }
+.nursery h3 { color:#ffe995; margin:6px auto }
+.nursery p { margin:8px auto }
+.talent { background:#ffffff22; padding:10px; border-radius:18px; margin:14px auto }
+.portrait,.eggstage { position:relative; margin:10px auto; height:min(24vh,205px); aspect-ratio:1; filter:drop-shadow(0 4px 15px #ffadefba) }
+.eggstage { height:min(43vh,65vw,305px); margin:32px auto }
+.eggstage>div { position:absolute; inset:0 }
+.wobble { transform-origin:50% 85%; animation:shake .32s 5 ease-in-out }
+.peekaboo { animation:hatch 2.4s both }
+.cap,.shell { transform-origin:85px 100px; animation:split .64s 1.55s ease-in both }
+.shell { --fly:68%; --turn:25deg }
+@keyframes shake { 25% { transform:rotate(11deg) translateY(-4%) } 75% { transform:rotate(-11deg) translateY(-4%) } }
+@keyframes hatch { 0%,64% { transform:scale(.1); opacity:0 } 84% { transform:scale(1.1); opacity:1 } 100% { transform:scale(1); opacity:1 } }
+@keyframes split { to { transform:translateY(var(--fly,-80%)) rotate(var(--turn,-28deg)); opacity:0 } }
+@media(max-width:930px) {
+  .running .hero { bottom:33%; height:min(42%,54vw) }
+}
+@media(max-width:650px) {
+  .options { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:11px 9px }
+  .pick { grid-column:span 2; height:clamp(72px,12.6vh,122px); font-size:clamp(12px,3.45vw,17px); border-radius:14px; padding:2px 1px 4px; border-width:2px; gap:1px }
+  .pick:nth-child(4) { grid-column:2 / span 2 }
+  .picker { width:94%; bottom:2.6% }
+  .piece { height:69%; width:69% }
+  .picker h2 { font-size:clamp(17px,2.85vh,22px); margin:0 0 3px }
+  .guide { font-size:clamp(11px,3.2vw,15px); padding:3px 9px; margin:0 0 7px }
+  .running .hero { bottom:40%; height:min(36%,59vw) }
+  .running .rival { bottom:47% }
+  .running .pet { bottom:43%; height:8% }
+  .finished .actions button { font-size:13px; padding:7px 8px }
+  .finished .hero { bottom:39%; height:min(36%,58vw) }
+  .celebrate .hero { height:min(50%,108vw); bottom:28% }
+  .encore { bottom:6% }
+  .nursery { padding:15px 10px }
+  .pick.match .piece { height:53% }
+  #notice { top:23% }
+}
+@media(max-height:680px) {
+  .running .hero { height:32%; bottom:42% }
+  .running .rival { bottom:47%; height:21% }
+  .finished .hero { bottom:41%; height:31% }
+  .celebrate .hero { height:47%; bottom:30% }
+  .picker h2 { font-size:16px }
+  .guide { font-size:11px; padding:2px 5px; margin-bottom:6px }
+  .encore { bottom:3% }
+  .boost { padding:4px }
+  .boost svg { height:22px; width:22px }
 }
 @media(prefers-reduced-motion:reduce) {
-  *,*::after,*::before { animation:none!important; transition:none!important }
-  .confetti { display:none }
+  #scene *,main:not(.celebrate) *,dialog:not(.nursery) * { animation:none!important }
+  * { transition:none!important }
 }</style></head>
 <body><div id="scene" aria-hidden="true"></div><main id="game"></main>
 <div id="spoken" role="status"></div><div aria-hidden="true" id="notice"></div><div id="alert" role="alert"></div>
 <dialog aria-labelledby="heading"></dialog>
 <script>'use strict';
-// Runway Royale. Item IDs index a collection for the given slot.
-// RR-REQ-001, 002, 003. A collection's five pieces all match one theme.
+// Runway Realistic. IDs 6–8 are profile exclusives.
+// RR-REQ-001, 002, 003, 014, 015. Each event accepts several collections per slot.
 const themes = ['Princess Party','Beach Day','Rock Concert','Winter Wonderland','Fairy Forest','Pajama Party'];
 const slots = ['hair','top','bottoms','shoes','accessory'];
 const clothes = [
@@ -231,39 +284,80 @@ const clothes = [
   ['Bedhead buns','Moon pajamas','Star pajamas','Bunny slippers','Sleep mask'],
   ['Honey bob','Heart tee','Lilac skirt','Trainers','No accessory'],
   ['Bubblegum','Candy corset','Candy tutu','Berry shoes','Sweetheart bow'],
-  ['Midnight','Galaxy tee','Galaxy jeans','Moon boots','Starlight halo']
+  ['Midnight','Galaxy tee','Galaxy jeans','Moon boots','Starlight halo'],
+  ['Rose braids','Pearl bodice','Silk gown skirt','Rose flats','Pearl tiara'],
+  ['Coral curls','Island tee','Palm shorts','Sandals','Straw hat'],
+  ['Violet spikes','Star jacket','Disco jeans','Glitter boots','Neon shades'],
+  ['Mint buns','Ski sweater','Ski pants','Fur boots','Fuzzy hat'],
+  ['Lilac pixie','Blossom top','Tulle skirt','Pixie flats','Moth wings'],
+  ['Silver waves','Sleep shirt','Cloud pajamas','Fluffy slippers','Silk mask']
+];
+const runwayIds = [0,1,2,3,4,5,9,10,11,12,13,14];
+// Tops, bottoms, shoes and accessories. Any hairstyle fits every event.
+const dressCodes = [
+  [[0,9,4,13],[0,4,9,13],[0,4,9,13],[0,9,4,13]],
+  [[1,10,4,13],[1,10,4,13],[1,10],[1,2,10,11]],
+  [[2,11,1,10],[2,11,4,13],[2,11,0,9],[2,11,0,9]],
+  [[3,12],[3,12],[3,12,2,11],[3,12]],
+  [[4,13,0,9],[4,13,0,9],[4,13,0,9],[4,13,0,9]],
+  [[5,14,1,10],[5,14],[5,14],[5,14]]
 ];
 const names = ['Chloe','Zoe','Clara','Maya','Lily','Ava','Mia','Emma','Isla','Sofia','Ella','Grace'];
 const pets = ['Luna the kitten','Pip the bunny','Nova the dragon'];
 const boosts = [
-  ['Sneak peek',45,'Reveal one match whenever you like.'],
+  ['Sneak peek',45,'See which styles fit on one clothing pick.'],
   ['Second chance',90,'Try your first missed pick again.'],
-  ['Style guide',150,'See the match for the first two picks.'],
+  ['Style guide',150,'See which tops and bottoms fit.'],
   ['Magic mirror',250,'Automatically fix your first miss.'],
   ['Fairy magic',500,'Automatically fix up to two misses.']
 ];
 const shop = [['Candy Pop',25],['Galaxy Glow',40]];
 const five = n => Array(5).fill(n);
 const themeOf = s => (s.level - 1) % themes.length;
-const resultOf = s => s.look.filter(id => id === themeOf(s)).length * 20;
-const rivalOf = s => s.rival.filter(id => id === themeOf(s)).length * 20;
+const suitable = (theme,slot,id) => slot===0 || dressCodes[theme][slot-1].includes(id);
+// Preserve the outcome and bonus of completed two-card games.
+const fits = (s,slot,id) => s.pairs[slot].length===2 ? id===themeOf(s) : suitable(themeOf(s),slot,id);
+const points = (s,look) => look.filter((id,i)=>fits(s,i,id)).length*20;
+const resultOf = s => points(s,s.look);
+const rivalOf = s => points(s,s.rival);
 const unlocked = s => s.level - 1 + Number(s.look.length === 5 && resultOf(s) === 100);
 const outfit = s => [...s.look, ...five(6)].slice(0,5);
 const range = n => Array.from({length:n}, (_,i) => i);
 const choose = (a, random) => a[Math.floor(random()*a.length)];
-const owned = s => [6,...range(Math.min(6,unlocked(s))),...s.bought];
+const owned = s => [6,...range(Math.min(6,unlocked(s))).flatMap(i=>[i,i+9]),...s.bought];
 const hintOn = s => s.peek === s.look.length || s.petHint === s.look.length ||
-  (s.boost === 2 && s.look.length < 2) || s.redo === s.look.length;
+  (s.boost === 2 && (s.pairs[0].length===2 ? s.look.length<2 : [1,2].includes(s.look.length))) ||
+  s.redo === s.look.length;
+
+// Draw without replacement. During migration, retain both original cards.
+function optionsFor(theme,slot,random,keep=[],prior=[]) {
+  const pool=runwayIds.filter(id=>!keep.includes(id));
+  const take = items => items.splice(Math.floor(random()*items.length),1)[0];
+  const good=pool.filter(id=>suitable(theme,slot,id));
+  const bad=pool.filter(id=>!suitable(theme,slot,id));
+  const cards=keep.slice();
+  const target=slot===0?5:Math.min(2+Number(random()<.5),good.length+cards.filter(id=>suitable(theme,slot,id)).length);
+  const fresh=good.filter(id=>!prior.includes(id));
+  if(prior.length && fresh.length) cards.push(good.splice(good.indexOf(choose(fresh,random)),1)[0]);
+  while(cards.filter(id=>suitable(theme,slot,id)).length<target) cards.push(take(good));
+  while(cards.length<5) cards.push(take(bad));
+  return keep.length ? cards : range(5).map(()=>take(cards));
+}
+function upgrade(s) {
+  if(s.look.length===5 || s.pairs[0].length===5) return s;
+  return {...s,pairs:s.pairs.map((pair,i)=>optionsFor(themeOf(s),i,()=>.7,pair))};
+}
 
 // Create an independent run. random supplies unit interval samples [0,1).
 function round(player, level, last, random) {
   const theme = (level - 1) % 6;
-  const alternatives = range(6).filter(i => i !== theme);
-  const pairs = range(5).map(() => {
-    const other = choose(alternatives,random);
-    return random() < .5 ? [theme,other] : [other,theme];
-  });
-  const rival = pairs.map(pair => random() < .75 ? theme : pair.find(id => id !== theme));
+  const pairs = range(5).map(i=>optionsFor(theme,i,random,[],player.level===level?player.pairs[i]:[]));
+  // RR-REQ-014. Select the score first, then dress the rival to earn it.
+  const canAce = player.rival && rivalOf(player)!==100;
+  const hits=choose(canAce?[2,3,3,4,4,5]:[2,3,3,4,4],random);
+  const misses=[1,2,3,4];
+  while(misses.length>5-hits) misses.splice(Math.floor(random()*misses.length),1);
+  const rival=pairs.map((cards,i)=>choose(cards.filter(id=>suitable(theme,i,id)!==misses.includes(i)),random));
   return {...player,level, pairs, rival, name:choose(names.filter(n => n !== last), random),
     look:[], boost:-1, peek:-1, redo:-1, petHint:-1, fixes:[], prize:null};
 }
@@ -275,18 +369,18 @@ function start(random = Math.random) {
 // action, otherwise a new complete save. All costs and awards are whole gems.
 function play(old, action, value, random = Math.random) {
   const s = {...old,rev:old.rev+1};
-  const n = s.look.length, theme = themeOf(s), done = n === 5;
+  const n = s.look.length, done = n === 5;
   const won = done && resultOf(s) === 100;
   switch(action) {
     case 'pick': {
-      if (done || ![0,1].includes(value)) return old;
+      if (done || !range(s.pairs[n].length).includes(value)) return old;
       let id = s.pairs[n][value];
-      if (id !== theme && s.boost === 1 && s.redo === -1) {
+      if (!fits(s,n,id) && s.boost === 1 && s.redo === -1) {
         s.redo = n;
         break;
       }
-      if (id !== theme && s.fixes.length < s.boost-2) {
-        id = theme;
+      if (!fits(s,n,id) && s.fixes.length < s.boost-2) {
+        id = s.pairs[n].find(piece=>fits(s,n,piece));
         s.fixes = [...s.fixes,n];
       }
       s.look = [...s.look,id];
@@ -302,11 +396,11 @@ function play(old, action, value, random = Math.random) {
       s.boost = value;
       break;
     case 'peek':
-      if (done || hintOn(s) || s.boost !== 0 || s.peek !== -1) return old;
+      if (done || hintOn(s) || s.boost !== 0 || s.peek !== -1 || s.pairs[n].every(id=>fits(s,n,id))) return old;
       s.peek = n;
       break;
     case 'hint':
-      if (done || hintOn(s) || s.pet < 0 || s.petHint !== -1) return old;
+      if (done || hintOn(s) || s.pet < 0 || s.petHint !== -1 || s.pairs[n].every(id=>fits(s,n,id))) return old;
       s.petHint = n;
       break;
     case 'open':
@@ -365,7 +459,9 @@ function valid(s) {
   const subset = (a,max,fn) => Array.isArray(a) && a.length <= max && new Set(a).size === a.length && a.every(fn);
   if (!s || s.version !== 1 || !int(s.level,1,1e8) || !int(s.rev,0,1e12) ||
       !int(s.gems,0,1e12) || !names.includes(s.name) || !int(s.tone,0,4) ||
-      !array(s.pairs,5,p => array(p,2,x => int(x,0,5)) && p[0] !== p[1] && p.includes(themeOf(s))) ||
+      !(array(s.pairs,5,p => array(p,2,x => int(x,0,5)) && p[0] !== p[1] && p.includes(themeOf(s))) ||
+        array(s.pairs,5,(p,i)=>array(p,5,x=>runwayIds.includes(x)) && new Set(p).size===5 &&
+          p.filter(id=>suitable(themeOf(s),i,id)).length >= 2)) ||
       !array(s.rival,5,(id,i) => s.pairs[i].includes(id)) || !int(s.boost,-1,4) ||
       !Array.isArray(s.look) || s.look.length > 5 || !s.look.every((id,i) => s.pairs[i].includes(id)) ||
       !subset(s.bought,2,id => [7,8].includes(id)) || !subset(s.pack,3,id => int(id,0,2)) ||
@@ -398,7 +494,22 @@ const palette = [
   ['#7acafa','#456ed7','#fcffff'],['#7cd97a','#29876b','#ffb3e8'],['#b896ff','#7158c8','#ffec97'],
   ['#b293ff','#7453ca','#ff69a5'],['#ff659d','#c03379','#fff1fb'],['#493c99','#251b64','#6fefff']
 ];
+// Alternate collections share tailored outlines, with their own dyes and trim.
+const dyes = [
+  ['#e488b7','#b14687','#ffe6ef'],['#ff866e','#a83d61','#fff697'],
+  ['#9371ef','#412590','#50f5ed'],['#55e7cc','#2668a8','#f5ffff'],
+  ['#cc91ff','#8844b7','#ffe87b'],['#98c8ff','#526ecb','#fff4b2']
+];
+function alternate(id,draw) {
+  const base=id-9;
+  return palette[base].reduce((svg,color,i)=>svg.replaceAll(color,dyes[base][i]),draw(base));
+}
 function locks(id,front) {
+  if(id>=9) {
+    const base=[3,0,2,5,4,1][id-9];
+    return locks(base,front).replaceAll(hairColor[base],dyes[id-9][0])+
+      (front?star(143,71,.85,white):'');
+  }
   const c = hairColor[id], dark = ['#b55825','#08537f','#2b1e50','#6988c2','#9d418c','#513284','#492739','#922c62','#211a47'][id];
   if (!front) {
     const bun = oval(100,36,36,28,c,dark,3)+path('M76 27Q85 13 104 15M90 24Q107 12 121 23','none','#ffffff80',4);
@@ -434,6 +545,7 @@ function face(tone) {
     path('M91 130Q100 134 109 130Q101 145 91 130','#f26980','#823547',1.8);
 }
 function topArt(id) {
+  if(id>=9) return alternate(id,topArt)+mirror(star(72,164,.5,white));
   const [c,d,a] = palette[id];
   return mirror(oval(74,165,14,14,c,d,3)+path('M62 169L78 178','none',a,4))+
     path('M72 158L91 152Q100 162 109 152L128 158L121 200H79Z',id===6?'#fffaf7':c,d,3)+
@@ -445,6 +557,7 @@ function topArt(id) {
     heart(100,174,1,a)+gleam(105,170,.45));
 }
 function bottoms(id) {
+  if(id>=9) return alternate(id,bottoms)+mirror(gleam(87,209,.68));
   const [c,d,a] = palette[id];
   const long = id===0;
   const hem = long?253:222, edge=long?29:50;
@@ -457,6 +570,7 @@ function bottoms(id) {
   return ([1,2,3,5,8].includes(id)?legs:skirt)+path('M78 193H122','none',d,7)+bow(100,194,.57,a);
 }
 function shoe(id) {
+  if(id>=9) return alternate(id,shoe)+star(-13,279,.45,white);
   const [c,d,a] = palette[id];
   return path('M-11 274Q-26 282 -17 288Q-8 292 11 288L12 272Z',id===1?a:c,d,3)+
     ([2,3,8].includes(id)?path('M-13 279L-13 253H13V279',c,d,3)+path('M-13 255H13','none',a,7):'')+
@@ -465,6 +579,9 @@ function shoe(id) {
     id===1?path('M-17 280L-7 275L4 281','none',white,4) : bow(-7,275,.42,a));
 }
 function accessory(id) {
+  if(id>=9) return alternate(id,accessory).replaceAll('url(#gold)',id===9?'#fff2f8':'#ffd992')
+    .replaceAll('#affcfa','#ffa7ee').replaceAll('#58b5ff','#63dfbe')
+    .replaceAll('#fd63ae','#62faff').replaceAll('#e1a2ff','#98c8ff');
   return [
     path('M63 56L53 15L81 35L100 6L119 35L147 15L137 56Q100 48 63 56',gold,'#ad511e',3)+
       mirror(oval(54,16,5,5,gold,'#ae5a27'))+heart(100,36,1.15)+gleam(85,44,.7),
@@ -477,6 +594,7 @@ function accessory(id) {
   ][id];
 }
 function pantLeg(id,tone) {
+  if(id>=9) return alternate(id,base=>pantLeg(base,tone));
   const [c,d,a] = palette[id];
   if(![2,3,5,8].includes(id)) return '';
   return path('M-13 217L-11 266H11L13 217',c,d,2.5)+
@@ -495,16 +613,18 @@ function limb(side,look,tone,arm) {
 function doll(look,tone=0,tint=0) {
   const [hair,top,base,,extra] = look;
   const fabric = `<g style="filter:hue-rotate(${tint*37%360}deg)">${topArt(top)+bottoms(base)}</g>`;
-  const body = locks(hair,false)+(extra===4?accessory(extra):'')+
+  const wings = extra===4 || extra===13;
+  const body = locks(hair,false)+(wings?accessory(extra):'')+
     [0,1].map(i=>limb(i,look,tone,false)+limb(i,look,tone,true)).join('')+
     path('M90 138V164H110V138',skin[tone])+fabric+
-    group(face(tone)+locks(hair,true)+(extra===4?'':accessory(extra)),'','head');
+    group(face(tone)+locks(hair,true)+(wings?'':accessory(extra)),'','head');
   return svg(group(body,'','body'),'0 0 200 310');
 }
 function item(id,i) {
   const base = mirror(at(pantLeg(id,1),85,0))+bottoms(id);
   const art = [locks(id,false)+face(1)+locks(id,true),topArt(id),base,mirror(at(shoe(id),79,0)),accessory(id)][i];
-  return svg(art,['10 4 180 210','54 146 92 61','22 180 156 90','52 244 96 52',id===4?'0 125 200 110':id===2?'20 75 160 62':'4 -6 192 96'][i]);
+  const shape=id>=9?id-9:id;
+  return svg(art,['10 4 180 210','54 146 92 61','22 180 156 90','52 244 96 52',shape===4?'0 125 200 110':shape===2?'20 75 160 62':'4 -6 192 96'][i]);
 }
 
 // Inventory art and interface icons.
@@ -597,6 +717,7 @@ const key = 'runway-realistic-v1';
 let state, raw, temporary = false, panel = '', sound = true, audio, busy = false;
 let noteTimer, warning = '', blockedUntil = 0, savedFocus = '', feedback = '';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let sceneTimer;
 const gem = n => `<span class="gem">${icon('gem')}${n}</span>`;
 const button = (act,text,id='',cls='',attrs='') =>
   `<button class="${cls}" data-action="${act}" data-value="${id}" ${attrs}>${text}</button>`;
@@ -633,30 +754,31 @@ function header() {
 }
 function choices() {
   const s=state, n=s.look.length, hint=hintOn(s);
+  const count=s.pairs[n].filter(id=>fits(s,n,id)).length;
+  const free=count===5;
   const tools=[];
   if (n===0 && s.boost===-1) tools.push(button('boosts',icon('boost')+'Advantages','','boost'));
   if (s.boost!==-1) tools.push(`<span class="badge">${boosts[s.boost][0]}</span>`);
-  if (s.boost===0 && s.peek===-1) tools.push(button('peek','Show match','','boost',disabled(hint)));
-  if (s.pet>=0 && s.petHint===-1) tools.push(button('hint',petArt(s.pet)+'Pet hint','','boost',disabled(hint)));
+  if (!free && s.boost===0 && s.peek===-1) tools.push(button('peek','Show matches','','boost',disabled(hint)));
+  if (!free && s.pet>=0 && s.petHint===-1) tools.push(button('hint',petArt(s.pet)+'Pet hint','','boost',disabled(hint)));
   const opts = s.pairs[n].map((id,i)=>{
-    const match = hint && id===themeOf(s);
-    return button('pick',`<span class="arrow">${icon(i?'right':'left')}</span>
-      <span class="piece">${item(id,n)}</span><span>${clothes[id][n]}${match?'<small>★ Match</small>':''}</span>`,
-      i,'pick '+(match?'match':''),`aria-keyshortcuts="Arrow${i?'Right':'Left'}"`);
+    const match = hint && fits(s,n,id);
+    return button('pick',`<span class="number">${i+1}</span>
+      <span class="piece">${item(id,n)}</span><span>${clothes[id][n]}${match?'<small>★ Fits</small>':''}</span>`,
+      i,'pick '+(match?'match':''),`aria-keyshortcuts="${i+1}"`);
   }).join('');
   return `<aside>${tools.join('')}</aside><section class="picker" aria-label="Outfit choices">
-    <div class="progress">${range(5).map(i=>`<b class="${i<n?'filled':i===n?'current':''}"></b>`).join('')}</div>
-    <h2 id="pick">Choose your ${slots[n]} <span>${n+1} / 5</span></h2>
+    <div id="pick"><h2>Choose your ${slots[n]} <span>${n+1} / 5</span></h2>
+    <p class="guide">${free?'All five fit! Pick your favorite. +20 points':`${count} styles fit • ${resultOf(s)} / 100 so far`}</p></div>
     <div class="options">${opts}</div></section>`;
 }
 function results() {
   const s=state, score=resultOf(s), rival=rivalOf(s), p=s.prize;
   const msg=score>rival?`You beat ${s.name}! +5 gems`:score===rival?`You tied ${s.name}. No bonus.`:`${s.name} won the 5-gem challenge.`;
-  const bad=s.look.findIndex(id=>id!==themeOf(s));
   let next='', detail='';
   if (!p) {
     next=button('again','Try again');
-    detail=`Try ${clothes[themeOf(s)][bad]} instead of ${clothes[s.look[bad]][bad]}. You need 100 to move on.`;
+    detail=`${score/20} of 5 fit. Get 100 to dance and move up!`;
   } else if (p.kind==='box') {
     detail=`Level ${s.level+1} unlocked! New profile ${s.level<=6?'outfit and ':''}color.`;
     next=button('open',icon('box')+'Open prize box');
@@ -665,17 +787,20 @@ function results() {
     next=button('hatch',icon('egg')+'Hatch egg');
   } else {
     detail=p.kind==='gems'?`Prize box • +${p.id} gems!`:`${pets[p.id]}! Get one pet hint each run.`;
-    next=button('profile','Style my profile','','secondary')+button('again',`Level ${s.level+1} →`);
+    next=(p.kind==='pet'?button('meet','Meet '+pets[p.id].split(' ')[0],'','secondary'):'')+
+      button('profile','Style my profile','','secondary')+button('again',`Level ${s.level+1} →`);
   }
   return `<section class="results"><h2>${score===100?'Perfect! ':''}${score} / 100</h2>
     <strong>${s.name} scored ${rival}. ${msg}</strong>
-    <p>${detail}</p><div class="actions">${p && !reduced.matches?button('replay','Replay dance','','secondary'):''}${next}</div></section>`;
+    <p>${detail}</p><div class="actions">${button('score','My score','','secondary')}
+    ${p?button('replay',reduced.matches?'Play dance':'Replay dance','','secondary'):''}${next}</div></section>`;
 }
 function confetti() {
   return `<div class="confetti" aria-hidden="true">${range(52).map(i=>`<i style="left:${i*47%100}%;animation-delay:${i%11*.13}s;background:${['#fff893','#ff4c96','#53fff1','#a7f','#fff'][i%5]}"></i>`).join('')}</div>`;
 }
 // Rebuild from the settled snapshot. Restore keyboard position after swaps.
 function render(celebrate=false,dir='') {
+  clearTimeout(sceneTimer);
   const s=state, done=s.look.length===5, won=done && resultOf(s)===100;
   game.className=(done?'finished':'running')+(won?' won':'')+(celebrate?' celebrate':'');
   game.innerHTML=header()+`<div class="theme"><div>★ &nbsp; LEVEL ${s.level} &nbsp; ★</div><h1>${title()}</h1></div>
@@ -683,9 +808,20 @@ function render(celebrate=false,dir='') {
     <div class="hero actor ${dir}" role="img" aria-label="Your outfit, ${outfit(s).map((id,i)=>clothes[id][i]).join(', ')}">
     ${doll(outfit(s),s.tone)}</div>
     ${s.pet<0?'':`<div class="pet">${petArt(s.pet)}</div>`}
-    ${celebrate?confetti():''}${done?results():choices()}
+    ${celebrate?confetti()+`<section class="encore"><h2>100 / 100</h2><p>Victory dance!</p>${button('skip','Skip dance','','secondary')}</section>`:done?results():choices()}
     ${warning?`<div class="warning">${warning}</div>`:''}`;
   if (panel) show(panel);
+  if (celebrate) {
+    $('#spoken').textContent='Perfect score! Up you go! Time to dance.';
+    $('[data-action=skip]').focus({preventScroll:true});
+    sceneTimer=setTimeout(endDance,4700);
+  }
+}
+function endDance() {
+  if(!game.classList.contains('celebrate')) return;
+  render();
+  $('#spoken').textContent=$('.results').innerText;
+  $('.actions button:last-child').focus({preventScroll:true});
 }
 function profile() {
   const s=state, total=unlocked(s), last=total%6===0?5:total%6-1;
@@ -703,7 +839,16 @@ function show(which) {
   const s=state;
   panel=which;
   let text='', heading='';
-  if(which==='profile') {
+  if(which==='score') {
+    heading='My score';
+    text=`<p>${title()} · ${resultOf(s)} / 100</p>`+s.look.map((id,i)=>{
+      const hit=fits(s,i,id);
+      const swap=s.pairs[i].filter(piece=>fits(s,i,piece)).map(piece=>clothes[piece][i]).join(' or ');
+      return `<div class="scoreline"><b>${clothes[id][i]}</b> ${hit?'+20':' +0'}
+        ${hit?'':`<small>Try ${swap}.</small>`}</div>`;
+    }).join('')+`<p>${resultOf(s)/20} ${resultOf(s)===20?'match':'matches'} × 20 points = ${resultOf(s)}</p>
+      <p>${s.prize?'Perfect! You unlocked the next level.':'Get 100 to move up.'}</p>`;
+  } else if(which==='profile') {
     heading='My profile';
     text=profile();
   } else if(which==='shop') {
@@ -716,8 +861,8 @@ function show(which) {
       button('boost',`<span>${name}<small>${desc}</small></span>${gem(price)}`,i,'row',disabled(s.gems<price))).join('')}`;
   } else {
     heading='How to play';
-    text=`<p>You’re in the center. Pick the piece that fits the theme. Tap it or press the left or right arrow key. Take your time!</p>
-    <p>Each match earns 20 points. Get 100 to dance, open a prize box and move up, even if you tie.</p>
+    text=`<p>You’re in the center. Dress for the event at the top. Tap a card or press 1–5. The arrow keys pick the first or last card.</p>
+    <p>Any hair works! At least two pieces fit each step. Mix styles and pick one. Five good picks × 20 points = 100. That unlocks a dance, a prize and the next level, even if you tie.</p>
     <p>Beat your computer rival to earn 5 gems at any score. Spend gems on profile looks or choose one advantage before your first pick.</p>
     <p>${temporary?'Keep this tab open. Your game won’t save.':
       'Keep playing in this browser and file. Clearing browser data may erase your game.'}</p>`;
@@ -727,7 +872,48 @@ function show(which) {
   if(!dialog.open) dialog.showModal();
 }
 
+// RR-REQ-017, 018. The pet is already saved. Animation and replay never write.
+const stories=[
+  ['Moonbeam magic','Luna collects shiny buttons and naps in the pockets of ball gowns.','Favorite treat • Blueberry stars'],
+  ['Cloud hopping','Pip bounces from cloud to cloud, leaving tiny rainbow paw prints.','Favorite treat • Carrot cupcakes'],
+  ['Starlight sparks','Nova sneezes glitter whenever the runway lights turn on.','Favorite treat • Toasted marshmallows']
+];
+function petStage(heading,body) {
+  dialog.className='nursery';
+  dialog.innerHTML=`<h2 id="heading" tabindex="-1">${heading}</h2>${body}`;
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
+  $('#heading').focus({preventScroll:true});
+}
+function hatchScene() {
+  clearTimeout(sceneTimer);
+  panel='hatching';
+  const seam='L121 90 102 110 77 86 56 107 29 90';
+  const top=path('M29 90C39 4 126 -20 141 109'+seam+'Z','#deabff',white,4)+
+    star(85,59,2.1)+gleam(59,64,1.2)+gleam(105,38);
+  const bottom=path('M29 90C-2 207 165 210 141 109'+seam+'Z','#b78bff',white,4)+
+    heart(85,139,1.8,'#fff195')+gleam(54,127)+gleam(115,138);
+  const shell=svg(group(top,'','cap')+group(bottom,'','shell'),'0 0 170 192');
+  petStage('Who’s hatching?',`<div class="eggstage"><div class="peekaboo">${petArt(state.prize.id)}</div>
+    <div class="wobble">${shell}</div></div>${button('close','Skip to my pet','','secondary')}`);
+  sceneTimer=setTimeout(revealPet,2700);
+}
+function revealPet() {
+  clearTimeout(sceneTimer);
+  panel='meet';
+  savedFocus='[data-action=meet]';
+  const id=state.prize.id;
+  const [power,story,treat]=stories[id];
+  petStage('Meet '+pets[id]+'!',`<div class="portrait">${petArt(id)}</div><h3>${power}</h3>
+    <p>${story}</p><p>${treat}</p>
+    <div class="talent">Tap Pet hint once per run to see which pieces fit. Try it after you pick your hair!</div>
+    <div class="actions">${button('showHatch','Replay hatch','','secondary')}${button('close','Back to runway')}</div>`);
+  chime([523,784,988,1046]);
+}
 function closePanel() {
+  if(panel==='hatching') return revealPet();
+  clearTimeout(sceneTimer);
+  dialog.className='';
   dialog.close();
   panel='';
   feedback='';
@@ -743,7 +929,7 @@ function restore(data) {
   try {
     const loaded=JSON.parse(data);
     if(valid(loaded)) {
-      state=loaded;
+      state=upgrade(loaded);
       return;
     }
   } catch {}
@@ -779,13 +965,15 @@ async function act(action,value,selector) {
     b.setAttribute('aria-label','Turn sound '+(sound?'off':'on'));
     return chime([660]);
   }
+  if(action==='skip') return endDance();
   if(action==='replay') {
-    game.classList.remove('celebrate');
-    void game.offsetWidth;
-    game.classList.add('celebrate');
+    render(true);
     return chime([523,659,784,1046,784,1046]);
   }
-  if(['help','profile','shop','boosts'].includes(action)) {
+  if(action==='meet') return revealPet();
+  if(action==='showHatch') return hatchScene();
+  if(game.classList.contains('celebrate')) return;
+  if(['help','profile','shop','boosts','score'].includes(action)) {
     savedFocus=selector;
     return show(action);
   }
@@ -826,14 +1014,16 @@ async function act(action,value,selector) {
     if(action==='pick') {
       if(state.redo===n) msg='Second chance! Pick the match.';
       else if(state.fixes.length>prev.fixes.length) msg='Magic fixed your '+slots[n-1]+'!';
-      else if(!done) msg=clothes[state.look[n-1]][n-1]+' on!';
+      else if(!done) msg=clothes[state.look[n-1]][n-1]+(fits(state,n-1,state.look[n-1])?' +20!':' • 0 points');
     }
     if(action==='again') msg='Level '+state.level+' • '+title();
     if(action==='boost') msg=boosts[value][0]+' ready!';
-    if(action==='hint' || action==='peek') msg=clothes[themeOf(state)][n]+' matches!';
-    const dance=action==='pick' && win;
+    if(action==='hint' || action==='peek') msg='Look for the stars!';
+    const dance=action==='pick' && win && !reduced.matches;
     render(dance,action==='pick'&&!done?(value?'goRight':'goLeft'):'');
     chime(dance?[523,659,784,1046,784,1046]:action==='hatch'||action==='open'?[660,880,1100]:[440+55*n,660+55*n]);
+    if(dance) return announce('');
+    if(action==='hatch') return reduced.matches?revealPet():hatchScene();
     if(panel) {
       (dialog.querySelector(selector+':not(:disabled)')||dialog.querySelector('.back')).focus({preventScroll:true});
     } else {
@@ -860,11 +1050,12 @@ document.addEventListener('click',e=>{
 });
 dialog.addEventListener('cancel',e=>{ e.preventDefault(); closePanel(); });
 document.addEventListener('keydown',e=>{
-  if(panel || e.altKey || e.ctrlKey || e.metaKey) return;
   if(e.repeat && ['Enter',' '].includes(e.key)) e.preventDefault();
-  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  if(panel || e.altKey || e.ctrlKey || e.metaKey) return;
+  const i=e.key==='ArrowLeft'?0:e.key==='ArrowRight'?4:Number(e.key)-1;
+  if(!range(5).includes(i)) return;
   e.preventDefault();
-  if(!e.repeat) document.querySelectorAll('.pick')[Number(e.key==='ArrowRight')]?.click();
+  if(!e.repeat) document.querySelectorAll('.pick')[i]?.click();
 });
 init();
 </script></body></html>
