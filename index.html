@@ -266,11 +266,237 @@ dialog [role=status]:not(:empty) { margin-top:12px }
 @media(prefers-reduced-motion:reduce) {
   #scene *,main:not(.celebrate) *,dialog:not(.nursery) * { animation:none!important }
   * { transition:none!important }
-}</style></head>
+}
+
+
+/* Collection book and pre-run choice. */
+.bookButton { position:absolute; left:3%; top:22%; display:flex; gap:5px; font-size:15px; padding:7px 12px; background:linear-gradient(#fffaf0,#ffe29d); color:var(--ink); box-shadow:0 4px #a84680 }
+.boost small { display:block; font-size:.8em }
+.gift { display:flex; align-items:center; justify-content:center; gap:8px; margin:6px auto; background:#ffecad; border:2px solid #ffcb58; color:#562761; border-radius:20px; padding:5px 12px; width:fit-content }
+.gift svg { width:33px; height:33px; flex:none }
+dialog.album { width:min(720px,96vw); border:4px solid #ffda80; padding:16px 22px 20px; background:linear-gradient(125deg,#fffbef,#fff5fe 58%,#f3e7ff); box-shadow:0 7px 0 #963b95,0 10px 0 #ffcf69,0 14px 0 #762598 }
+.album .bar { margin-bottom:0 }
+.album .bar h2 { font:1000 clamp(22px,4.5vw,34px)/1.12 system-ui; letter-spacing:-.055em; color:#682299 }
+.albumCount { text-align:left; font-size:14px; color:#7a4386 }
+.bookEvent { padding:7px 4px; background:linear-gradient(105deg,#8936be,#b72078); border-radius:16px; color:white; margin:12px auto }
+.bookTabs,.pageNav { display:flex; justify-content:space-between; gap:9px; align-items:center }
+.bookTabs select { background:white; padding:8px; color:var(--ink); font:inherit; border-radius:14px; border:2px solid #c095e2; flex:1; min-width:0 }
+.album button { padding:8px 14px }
+.bookTabs button[aria-pressed=true] { background:#6a299d; color:white }
+.leaves { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 12px }
+.album .stamp { display:flex; flex-direction:column; gap:3px; border:2px solid var(--t); color:var(--ink); background:linear-gradient(#fff,#ffffffe0 35%,var(--t)); border-radius:18px; min-width:0; padding:6px 2px; box-shadow:0 3px var(--t) }
+.stamp:only-child { grid-column:2 / 4 }
+.stamp svg { width:100%; height:clamp(66px,12vh,130px); filter:drop-shadow(0 3px 2px #73208a38) }
+.stamp small { font-weight:900 }
+.stamp[aria-pressed=true] { outline:3px solid #7127b5; outline-offset:2px }
+.locked svg { filter:brightness(0) opacity(.52) }
+.tier0 { --t:#b4e7df }
+.tier1 { --t:#a3d3ff }
+.tier2 { --t:#e6aaf8 }
+.tier3 { --t:#ffce62 }
+.pageNav { margin:6px auto }
+.pageNav button { font-size:24px; line-height:1; padding:4px 16px }
+.bio { padding:10px; border:2px dashed #dbb9ee; border-radius:20px; line-height:1.28; font-weight:600; font-size:15px; margin-bottom:10px }
+.bio strong { display:block; color:#772486; margin-top:4px }
+.bio h3 { font-weight:1000; color:#9c246d; margin:0 auto 5px }
+.album .actions { margin-top:10px }
+.album .stamp:focus-visible { outline:3px solid #4b176a }
+.album .stamp[aria-pressed=true] b { text-decoration:underline }
+.album .stamp[aria-pressed=true] b::before { content:"✓ " }
+@media(max-width:930px) {
+  .bookButton { flex-direction:column; padding:4px 9px; font-size:12px; gap:0; top:20%; left:2% }
+  .bookButton svg { height:25px }
+}
+@media(max-width:650px) {
+  .bookButton { top:22%; padding:3px 5px; font-size:11px }
+  .bookButton svg { height:19px; width:23px }
+  dialog.album { padding:10px 12px 15px; font-size:14px }
+  .album .bar h2 { font-size:clamp(19px,5vw,25px) }
+  .albumCount { font-size:12px }
+  .bookEvent { font-size:13px; margin:6px auto; padding:6px 2px }
+  .album button { padding:7px 10px }
+  .album .close { width:32px; height:32px; padding:0 }
+  .leaves { gap:7px; grid-template-columns:repeat(2,1fr); margin:11px auto }
+  .stamp:only-child { grid-column:1 / 3 }
+  .stamp svg { height:clamp(43px,8vh,74px) }
+  .album .stamp { gap:1px; padding:3px; font-size:13px; border-radius:12px }
+  .pageNav button { padding:3px 12px }
+  .bio { padding:6px; font-size:13px }
+  .gift svg { height:23px; width:23px }
+  .gift { font-size:13px; margin:3px auto }
+}
+@media(max-height:680px) {
+  .bookButton { top:12px; left:32%; height:31px; font-size:11px; padding:4px 8px }
+}
+@media(max-height:680px) and (max-width:650px) {
+  .bookButton { top:21%; left:2%; height:25px; font-size:10px; padding:3px 5px }
+  .bookButton svg { display:none }
+  .running .rival { bottom:45%; height:20% }
+}
+@media(max-height:700px) and (max-width:650px) {
+  .album .bio { margin:4px 0; padding:4px }
+  .album .bio h3 { margin:0 }
+  .album .actions { margin-top:3px }
+  .album .stamp svg { height:41px }
+  .album .gift { padding:3px 4px }
+  .album .bookEvent { margin:4px auto; padding:4px 0 }
+  .album .bookTabs select { padding:5px }
+}
+.petStory summary { cursor:pointer; text-decoration:underline }</style></head>
 <body><div id="scene" aria-hidden="true"></div><main id="game"></main>
 <div id="spoken" role="status"></div><div aria-hidden="true" id="notice"></div><div id="alert" role="alert"></div>
 <dialog aria-labelledby="heading"></dialog>
 <script>'use strict';
+// RR-REQ-019 to 024. Stable order is part of the save format. Column 1 holds
+// IDs 0–99 (including Luna, Pip and Nova). Each next tier adds 100.
+const rarity=['Regular','Rare','Ultra Rare','Legendary'];
+const species={k:'kitten',b:'bunny',o:'owl',u:'unicorn',h:'penguin',p:'panda',d:'dragon',f:'fox',
+  r:'frog',n:'fawn',m:'butterfly',s:'seal',a:'axolotl',w:'whale',t:'turtle',x:'octopus'};
+const categories=`
+Moon|Luna Orbit Eclipse Selene|kbou
+Cloud|Pip Nimbus Floss Breezy|bhpd
+Star|Nova Twinkle Astro Vega|dokf
+Leaf|Sprig Fern Maple Clover|frbu
+Castle|Penny Knight Duke Queenie|kfdn
+Fairy|Pixie Pollen Tinker Glimmer|bmkf
+Scuba|Snorkel Bubbles Finn Reef|sawt
+Underwater|Tide Coral Kelp Marina|watx
+Sun|Sunny Ray Goldie Solstice|fokd
+Rainbow|Skye Prism Chroma Spectrum|ubmd
+Rose|Bud Rosy Petal Briar|bfmu
+Daisy|Dot Sunnybell Meadow Honeybee|krbm
+Tulip|Bulb Tilly Blossom Flora|bmkf
+Lotus|Pond Lily Dew Zen|ratn
+Orchid|Lilac Iris Violet Amethyst|mkfu
+Mushroom|Button Spot Morel Chanterelle|rbof
+Bamboo|Panda Bao Matcha Jade|pbfr
+Cactus|Spike Prickle Aloe Saguaro|rtdf
+Jungle|Mango Vine Rio Canopy|pfro
+Forest|Acorn Hazel Oakley Moss|fbon
+Cherry|Poppy Sakura Blush Hanami|kbmu
+Willow|Wisp Brook Whisper Sylvie|bonf
+Pine|Cone Timber Everest Evergreen|fnbo
+Garden|Pea Basil Marigold Rosemary|brmk
+Butterfly|Flutter Wings Monarch Mariposa|mbuf
+Honey|Bee Nectar Amber Buzz|bpmf
+Dragonfly|Zip Shimmer Ripple Dragonwing|mrda
+Ladybug|Speck Ruby Scarlet Lucky|mkbr
+Lavender|Lavvy Mist Thistle Lilou|bnmk
+Autumn|Pumpkin Russet Copper Ember|fkno
+Snow|Flake Snowball Frosty Blizzard|bhsp
+Glacier|Iceberg Bluebell Crystal Avalanche|shwd
+Winter|Mittens Holly Icicle Snowdrop|knbh
+Rain|Drop Puddle Splash Drizzle|rbat
+Storm|Bolt Thunder Flash Tempest|fdon
+Wind|Gust Kite Whirl Zephyr|mbou
+Fire|Spark Cinder Blaze Phoenix|kfdo
+Volcano|Pebble Lava Magma Inferno|trdf
+Mountain|Rocky Summit Alpine Echo|nopf
+Desert|Dusty Sandy Dune Mirage|ftdk
+Beach|Shelly Coco Flip Pearl|stkb
+Mermaid|Aqua Siren Melody Lagoon|awxs
+Pirate|Patch Captain Jolly Treasure|kfox
+Lighthouse|Beacon Harbor Gull Sailor|ohsw
+River|Minnow Reed Rapids Delta|rats
+Pond|Lilybug Tadpole Skipper Lotus|rtab
+Waterfall|Spray Misty Cascade Rapidsong|hawd
+Deep Sea|Ink Squirt Glow Abyss|xwas
+Arctic|Chilly Floe Snowglow Polar|hswn
+Island|Kiwi Palm Guava Paradise|toms
+Cupcake|Sprinkles Swirl Frosting Velvet|kbpu
+Cookie|Chip Crumble Biscuit Macaroon|pbfk
+Donut|Glaze Loop Sugar Jelly|kbrp
+Candy|Taffy Minty Bonbon Licorice|bfud
+Chocolate|Cocoa Truffle Brownie Ganache|pkbf
+Ice Cream|Scoop Sundae Vanilla Neapolitan|hspu
+Strawberry|Berry Jam Shortcake Sorbet|bkmu
+Peach|Fuzz Peachy Nectarine Peaches|bfnk
+Lemon|Zest Lemony Citrus Sunnydrop|rmbf
+Watermelon|Pipkin Melon Slice Picnic|trbp
+Apple|Pips Gala Cider Honeycrisp|nrbf
+Blueberry|Blue Muffin Indigo Huckleberry|hbkw
+Bubble Tea|Boba Chai Tapioca Jasmine|pkrb
+Popcorn|Kernel Butter Caramel Cinema|bhfo
+Pancake|Stack Waffle Syrup Buttercup|pkbn
+Gem|Opal Garnet Topaz Diamond|knud
+Gold|Nugget Midas Gildy Crown|fopd
+Silver|Sterling Shine Chrome Moonbeam|kbnu
+Prism|Facet Gleam Halo Radiance|mwud
+Treasure|Coin Trinket Locket Fortune|tofk
+Princess|Belle Duchess Tiara Majesty|kbnu
+Wizard|Wand Merlin Spell Rune|orkd
+Enchanted|Charm Fable Mystic Avalon|mfud
+Knight|Shield Lance Armor Valor|pnfd
+Royal|Prince Regent Scepter Monarchia|nkbu
+Dragon|Drake Scales Wyvern Sapphire|dfnt
+Unicorn|Dream Opaline Starlight Wish|ubmk
+Wishing Well|Plink Hope Miracle Destiny|rawf
+Potion|Fizz Flask Sage Elixir|rkdo
+Haunted|Boo Ghostie Shadow Midnight|kofm
+Space|Comet Cosmo Saturn Galaxy|okwd
+Planet|Mars Jupiter Venus Neptune|frtw
+Rocket|Jet Booster Dash Apollo|hdfx
+Alien|Zig Zog Quasar Nebula|xrad
+Robot|Beep Pixel Gadget Gizmo|prhk
+Music|Note Tune Harmony Aria|kbom
+Rock Star|Riff Bowie Jazz Encore|fdkp
+Ballet|Tutu Twirl Ribbon Pirouette|bnmu
+Circus|Pogo Confetti Juggle Dazzle|pfsb
+Carnival|Ticket Merry Carousel Parade|krun
+Fashion|Stitch Satin Sequin Vogue|kbfu
+Art|Doodle Paint Palette Fresco|prmx
+Library|Page Story Quill Sonnet|okbf
+Toy|Teddy Marble Puzzle Jingle|pkbr
+Sleepover|Snuggle Pillow Slumber Dreamer|bkpo
+Dreamland|Yawn Trance Lullaby Reverie|uomb
+Magic Carpet|Tassel Silk Paisley Genie|kbfd
+Firefly|Blink Flicker Lantern Lumina|mrbf
+Time|Tick Tock Chrono Eternity|othd
+Sunset|Peachglow Dusk Horizon Solara|fnwd
+`.trim().split('\n').map(row=>{
+  const [name,names,animals]=row.split('|');
+  return {name,names:names.split(' '),animals};
+});
+const colors=['#bca2ff','#ffedf5','#71efc4','#95e584','#ffc782','#ffa8df','#7bdbff','#79f4ef','#ffdb63','#e0aaff'];
+const powers=['Style Scout','Double Vision','Triple Spark','Runway Magic'];
+const treats=['Blueberry stars','Carrot cupcakes','Toasted marshmallows','Honey crisps','Peach tarts',
+  'Mint drops','Rainbow toast','Sugar pearls','Apple pie','Berry pops'];
+const stories=[
+  'collects shiny buttons and naps in the pockets of ball gowns.',
+  'bounces from cloud to cloud, leaving tiny rainbow paw prints.',
+  'sneezes glitter whenever the runway lights turn on.',
+  'hides tiny wishes in the folds of every ribbon.',
+  'paints new colors in the sky just before sunset.',
+  'dreams up new hats and makes them out of flowers.',
+  'can hear a gem sparkle from a mile away.',
+  'builds a cozy fort out of scarves every night.',
+  'learned to dance by copying raindrops.',
+  'likes to sew little stars onto pajamas.'
+];
+const collection=Array.from({length:400},(_,id)=>{
+  const family=id%100, tier=Math.floor(id/100), cat=categories[family];
+  const name=cat.names[tier], animal=cat.animals[tier];
+  return {id,name,animal,tier,family,category:cat.name,rarity:rarity[tier],
+    color:colors[(family+Math.floor(family/10)*3+tier*3)%10],
+    label:name+' the '+species[animal], power:powers[tier],
+    story:name+' '+stories[(family+3*tier)%stories.length],
+    treat:treats[(family+tier)%treats.length]};
+});
+const pets=collection.map(p=>p.label);
+const items=['jeweled brooch','seashell pin','lightning badge','snowflake pin','flower charm','moon brooch'];
+const charmFor=(id,theme)=>({theme,owner:id,label:collection[id].name+'’s '+items[theme]});
+const powerUses=id=>collection[id].tier+1;
+
+// Return a never-owned ID, or -1 when the book is complete. Each remaining
+// pet gets its rarity weight. The weights renormalize as the book fills.
+function drawPet(pack,random) {
+  const seen=new Set(pack), pool=collection.filter(p=>!seen.has(p.id));
+  const weight=p=>[8,4,2,1][p.tier];
+  let index=random()*pool.reduce((sum,p)=>sum+weight(p),0);
+  for(const p of pool) if((index-=weight(p))<0) return p.id;
+  return -1;
+}
+
 // Runway Realistic. IDs 6–8 are profile exclusives.
 // RR-REQ-001, 002, 003, 014, 015. Each event accepts several collections per slot.
 const themes = ['Princess Party','Beach Day','Rock Concert','Winter Wonderland','Fairy Forest','Pajama Party'];
@@ -303,7 +529,10 @@ const dressCodes = [
   [[5,14,1,10],[5,14],[5,14],[5,14]]
 ];
 const names = ['Chloe','Zoe','Clara','Maya','Lily','Ava','Mia','Emma','Isla','Sofia','Ella','Grace'];
-const pets = ['Luna the kitten','Pip the bunny','Nova the dragon'];
+// Versatile pieces that earn partial credit at each event (top to accessory).
+const closeStyles=[
+  [1,11,11,11],[5,2,4,13],[9,1,4,4],[2,2,9,2],[10,10,10,1],[3,1,3,3]
+];
 const boosts = [
   ['Sneak peek',45,'See which styles fit on one clothing pick.'],
   ['Second chance',90,'Try your first missed pick again.'],
@@ -317,15 +546,21 @@ const themeOf = s => (s.level - 1) % themes.length;
 const suitable = (theme,slot,id) => slot===0 || dressCodes[theme][slot-1].includes(id);
 // Preserve the outcome and bonus of completed two-card games.
 const fits = (s,slot,id) => s.pairs[slot].length===2 ? id===themeOf(s) : suitable(themeOf(s),slot,id);
-const points = (s,look) => look.filter((id,i)=>fits(s,i,id)).length*20;
-const resultOf = s => points(s,s.look);
+// RR-REQ-023, 024. The item is worn once, separate from the five picks.
+// Only new rounds use partial credit. Original completed scores are immutable.
+const pieceScore=(s,i,id)=>fits(s,i,id)?20:
+  s.book===true && closeStyles[themeOf(s)][i-1]===id?10:0;
+const points = (s,look) => look.reduce((sum,id,i)=>sum+pieceScore(s,i,id),0);
+const petBonus=s=>s.book && s.pet>=0 && s.charmTheme===themeOf(s)?10:0;
+const resultOf = s => Math.min(100,points(s,s.look)+petBonus(s));
 const rivalOf = s => points(s,s.rival);
 const unlocked = s => s.level - 1 + Number(s.look.length === 5 && resultOf(s) === 100);
 const outfit = s => [...s.look, ...five(6)].slice(0,5);
 const range = n => Array.from({length:n}, (_,i) => i);
 const choose = (a, random) => a[Math.floor(random()*a.length)];
 const owned = s => [6,...range(Math.min(6,unlocked(s))).flatMap(i=>[i,i+9]),...s.bought];
-const hintOn = s => s.peek === s.look.length || s.petHint === s.look.length ||
+const remaining=s=>s.pet<0 || s.petHint<0?0:Math.max(0,Math.min(5,s.petHint+powerUses(s.pet))-s.look.length);
+const hintOn = s => s.peek === s.look.length || remaining(s)>0 ||
   (s.boost === 2 && (s.pairs[0].length===2 ? s.look.length<2 : [1,2].includes(s.look.length))) ||
   s.redo === s.look.length;
 
@@ -336,6 +571,10 @@ function optionsFor(theme,slot,random,keep=[],prior=[]) {
   const good=pool.filter(id=>suitable(theme,slot,id));
   const bad=pool.filter(id=>!suitable(theme,slot,id));
   const cards=keep.slice();
+  if(slot>0 && !keep.length) {
+    const close=closeStyles[theme][slot-1];
+    cards.push(bad.splice(bad.indexOf(close),1)[0]);
+  }
   const target=slot===0?5:Math.min(2+Number(random()<.5),good.length+cards.filter(id=>suitable(theme,slot,id)).length);
   const fresh=good.filter(id=>!prior.includes(id));
   if(prior.length && fresh.length) cards.push(good.splice(good.indexOf(choose(fresh,random)),1)[0]);
@@ -344,8 +583,12 @@ function optionsFor(theme,slot,random,keep=[],prior=[]) {
   return keep.length ? cards : range(5).map(()=>take(cards));
 }
 function upgrade(s) {
-  if(s.look.length===5 || s.pairs[0].length===5) return s;
-  return {...s,pairs:s.pairs.map((pair,i)=>optionsFor(themeOf(s),i,()=>.7,pair))};
+  if(s.look.length===5) return s;
+  const pairs=s.pairs[0].length===5?s.pairs:s.pairs.map((pair,i)=>optionsFor(themeOf(s),i,()=>.7,pair));
+  if(!s.book && !s.look.length && s.pack.length && s.redo===-1) {
+    return {...s,pairs,book:true,ready:false,pet:-1,charmTheme:-1};
+  }
+  return {...s,pairs};
 }
 
 // Create an independent run. random supplies unit interval samples [0,1).
@@ -357,23 +600,27 @@ function round(player, level, last, random) {
   const hits=choose(canAce?[2,3,3,4,4,5]:[2,3,3,4,4],random);
   const misses=[1,2,3,4];
   while(misses.length>5-hits) misses.splice(Math.floor(random()*misses.length),1);
-  const rival=pairs.map((cards,i)=>choose(cards.filter(id=>suitable(theme,i,id)!==misses.includes(i)),random));
+  const rival=pairs.map((cards,i)=>choose(cards.filter(id=>suitable(theme,i,id)!==misses.includes(i)
+    && id!==closeStyles[theme][i-1]),random));
   return {...player,level, pairs, rival, name:choose(names.filter(n => n !== last), random),
-    look:[], boost:-1, peek:-1, redo:-1, petHint:-1, fixes:[], prize:null};
+    look:[], boost:-1, peek:-1, redo:-1, petHint:-1, fixes:[], prize:null,
+    book:true,ready:!player.pack.length,pet:-1,charmTheme:-1};
 }
 function start(random = Math.random) {
-  return round({version:1,rev:0,gems:0,profile:five(6),tone:0,tint:0,bought:[],pet:-1,pack:[]},1,'',random);
+  return round({version:2,rev:0,gems:0,profile:five(6),tone:0,tint:0,bought:[],pet:-1,pack:[]},1,'',random);
 }
 
 // RR-REQ-004 through 013. Pure transaction. Return original for an illegal
 // action, otherwise a new complete save. All costs and awards are whole gems.
 function play(old, action, value, random = Math.random) {
-  const s = {...old,rev:old.rev+1};
+  // Older tabs only understand v1. Refuse their writes after the first new
+  // transaction by advancing the schema, including for legacy scorecards.
+  const s = {...old,version:2,rev:old.rev+1};
   const n = s.look.length, done = n === 5;
   const won = done && resultOf(s) === 100;
   switch(action) {
     case 'pick': {
-      if (done || !range(s.pairs[n].length).includes(value)) return old;
+      if (done || s.ready===false || !range(s.pairs[n].length).includes(value)) return old;
       let id = s.pairs[n][value];
       if (!fits(s,n,id) && s.boost === 1 && s.redo === -1) {
         s.redo = n;
@@ -405,9 +652,8 @@ function play(old, action, value, random = Math.random) {
       break;
     case 'open':
       if (!won || s.prize.kind !== 'box') return old;
-      if (!s.pack.length || random() < .4) {
-        s.prize = {kind:'egg',id:choose(range(3).filter(i => !s.pack.includes(i)).length ?
-          range(3).filter(i => !s.pack.includes(i)) : range(3),random)};
+      if (s.pack.length<collection.length && (!s.pack.length || random()<.4)) {
+        s.prize = {kind:'egg',id:drawPet(s.pack,random)};
       } else {
         s.prize = {kind:'gems',id:choose([45,60,75,100],random)};
         s.gems += s.prize.id;
@@ -415,9 +661,13 @@ function play(old, action, value, random = Math.random) {
       break;
     case 'hatch':
       if (s.prize?.kind !== 'egg') return old;
-      s.pet = s.prize.id;
-      s.pack = [...new Set([...s.pack,s.pet])];
-      s.prize = {kind:'pet',id:s.pet};
+      if(s.pack.includes(s.prize.id)) {
+        const fresh=drawPet(s.pack,random);
+        if(fresh<0) { s.gems+=45; s.prize={kind:'gems',id:45}; break; }
+        s.prize={kind:'egg',id:fresh};
+      }
+      s.pack = [...s.pack,s.prize.id];
+      s.prize = {kind:'pet',id:s.prize.id};
       break;
     case 'again':
       if (!done || ['box','egg'].includes(s.prize?.kind)) return old;
@@ -444,8 +694,10 @@ function play(old, action, value, random = Math.random) {
       s.tint = value;
       break;
     case 'pet':
-      if (value !== -1 && !s.pack.includes(value)) return old;
+      if (n || !s.book || s.redo!==-1 || (value !== -1 && !s.pack.includes(value))) return old;
       s.pet = value;
+      s.ready=true;
+      s.charmTheme=value===-1?-1:themeOf(s);
       break;
     default: return old;
   }
@@ -457,21 +709,23 @@ function valid(s) {
   const int = (x,lo,hi) => Number.isSafeInteger(x) && x >= lo && x <= hi;
   const array = (a,len,fn) => Array.isArray(a) && a.length === len && a.every(fn);
   const subset = (a,max,fn) => Array.isArray(a) && a.length <= max && new Set(a).size === a.length && a.every(fn);
-  if (!s || s.version !== 1 || !int(s.level,1,1e8) || !int(s.rev,0,1e12) ||
+  if (!s || ![1,2].includes(s.version) || !int(s.level,1,1e8) || !int(s.rev,0,1e12) ||
       !int(s.gems,0,1e12) || !names.includes(s.name) || !int(s.tone,0,4) ||
       !(array(s.pairs,5,p => array(p,2,x => int(x,0,5)) && p[0] !== p[1] && p.includes(themeOf(s))) ||
         array(s.pairs,5,(p,i)=>array(p,5,x=>runwayIds.includes(x)) && new Set(p).size===5 &&
           p.filter(id=>suitable(themeOf(s),i,id)).length >= 2)) ||
       !array(s.rival,5,(id,i) => s.pairs[i].includes(id)) || !int(s.boost,-1,4) ||
       !Array.isArray(s.look) || s.look.length > 5 || !s.look.every((id,i) => s.pairs[i].includes(id)) ||
-      !subset(s.bought,2,id => [7,8].includes(id)) || !subset(s.pack,3,id => int(id,0,2)) ||
+      !subset(s.bought,2,id => [7,8].includes(id)) || !subset(s.pack,400,id => int(id,0,399)) ||
       !(s.pet === -1 || s.pack.includes(s.pet)) || !int(s.tint,0,unlocked(s)) ||
       !array(s.profile,5,id => owned(s).includes(id)) || !subset(s.fixes,2,id => int(id,0,4)) ||
       ![s.peek,s.redo,s.petHint].every(x => int(x,-1,4))) return false;
+  if(s.book!==undefined && (s.book!==true || typeof s.ready!=='boolean' ||
+    (!s.ready && (s.look.length || s.pet!==-1)) || !int(s.charmTheme,-1,5))) return false;
   const p = s.prize;
   if (s.look.length !== 5 || resultOf(s) !== 100) return p === null;
   return p?.kind === 'box' || (p?.kind === 'gems' && [45,60,75,100].includes(p.id)) ||
-    (p?.kind === 'egg' && int(p.id,0,2)) || (p?.kind === 'pet' && s.pack.includes(p.id));
+    (p?.kind === 'egg' && int(p.id,0,399)) || (p?.kind === 'pet' && s.pack.includes(p.id));
 }
 
 // All art uses fixed local paths. Dolls share the same 200 x 310 coordinate
@@ -610,13 +864,13 @@ function limb(side,look,tone,arm) {
   return group(group(part,'',(arm?'arm':'leg')+side),side?'translate(200 0) scale(-1 1)':'');
 }
 // RR-REQ-001, 006. Separate joints let the runner stride, launch and dance.
-function doll(look,tone=0,tint=0) {
+function doll(look,tone=0,tint=0,companion=-1,event=0) {
   const [hair,top,base,,extra] = look;
   const fabric = `<g style="filter:hue-rotate(${tint*37%360}deg)">${topArt(top)+bottoms(base)}</g>`;
   const wings = extra===4 || extra===13;
   const body = locks(hair,false)+(wings?accessory(extra):'')+
     [0,1].map(i=>limb(i,look,tone,false)+limb(i,look,tone,true)).join('')+
-    path('M90 138V164H110V138',skin[tone])+fabric+
+    path('M90 138V164H110V138',skin[tone])+fabric+(companion>=0?at(charmArt(companion,event),102,157,.27):'')+
     group(face(tone)+locks(hair,true)+(wings?'':accessory(extra)),'','head');
   return svg(group(body,'','body'),'0 0 200 310');
 }
@@ -628,16 +882,74 @@ function item(id,i) {
 }
 
 // Inventory art and interface icons.
-function petArt(id) {
-  const c=['#bba2ff','#fff3f8','#6deac8'][id];
-  return svg(mirror(path('M81 121Q-6 45 13 118Q24 146 71 143','#adfaff',ink,4))+
-    mirror(id===1 ? oval(72,48,18,45,c,ink,4)+oval(72,48,9,30,'#ffabcd') :
-    path('M47 83L42 21L93 64Z',c,ink,4)+path('M56 62L52 39L78 63','#ff9cbc'))+
-    oval(100,117,63,58,c,ink,4)+mirror(oval(73,114,10,14,ink)+oval(71,109,4,4,white)+
-      oval(61,134,11,6,'#ff90aa')+oval(72,169,17,10,c,ink,3))+
-    path('M90 133Q97 142 100 133Q103 142 110 133','none',ink,4)+star(100,78,1.25)+
-    (id===2?path('M85 61L100 10L115 61Z',gold,ink,4):''),'0 0 200 190');
+// RR-REQ-019, 023. Shared vector parts keep the pet recognizable at icon size.
+// The charm uses the event outline, the companion's color and a personal gem.
+function charmArt(id,event) {
+  const p=collection[id], c=p.color;
+  const petals=(count,part)=>range(count).map(i=>group(part,`rotate(${360*i/count} 50 50)`)).join('');
+  const base=[
+    path('M14 32L32 12H68L86 32L50 89Z',c,ink,5)+path('M15 32H85L50 87Z',gold,ink,3),
+    path('M50 84Q-19 43 21 30Q24 10 41 20Q52 2 64 19Q88 13 83 35Q110 48 50 84Z',c,ink,5)+path('M27 35L49 75L68 25','none',white,6),
+    path('M50 5L14 57H44L33 95L87 37H56L78 5Z',gold,ink,5),
+    petals(6,path('M50 49V6M39 15L50 26L61 15','none',ink,11))+petals(6,path('M50 49V6M39 15L50 26L61 15','none','#c0ffff',6)),
+    petals(6,oval(50,26,17,21,c,ink,4)),
+    path('M68 7C-10 2 0 100 66 88Q82 84 93 64Q32 74 68 7Z',gold,ink,5)+star(73,28,1.45,c)
+  ];
+  return base[event]+oval(50,50,16,16,`hsl(${id*137.51%360} 83% 56%)`,ink,4)+
+    [heart,star,gleam][id%3](50,50,.96,white);
 }
+function petArt(id) {
+  const p=collection[id], a=p.animal, c=p.color, trim=colors[(id*7+4)%10];
+  const ear=(d,color=c)=>path(d,color,ink,4);
+  const ears={
+    b:oval(72,47,17,43,c,ink,4)+oval(72,47,9,30,'#ffabcd'),
+    k:ear('M47 83L42 21L93 64Z')+path('M56 62L52 39L78 63','#ff9cbc'),
+    d:ear('M58 87L26 40L64 57L65 23L89 69Z'),
+    f:ear('M47 91L24 17L92 66Z')+path('M54 82L37 37L74 67',white),
+    n:ear('M70 74Q12 72 19 41Q55 38 70 74Z')+path('M74 66L70 14M70 38L53 26','none','#984e50',8),
+    m:ear('M82 115Q-4 95 11 26Q68 14 82 115L69 165Q-1 179 12 111Z',trim)+oval(33,58,13,17,white),
+    a:path('M54 110L16 79M50 108L12 109M56 110L22 137','none','#f8659e',13),
+    p:oval(49,63,26,24,ink),
+    o:ear('M43 95L34 38L100 62Z'),
+    u:ear('M55 92Q32 36 48 28Q81 34 81 72Z'),
+    t:oval(42,135,24,21,'#a8d97c',ink,4),
+    w:ear('M64 139Q11 151 11 109Q42 100 64 139Z'),
+    r:oval(65,73,27,26,c,ink,4)
+  };
+  let back=mirror(ears[a]||'');
+  if('kbd'.includes(a)) back+=mirror(ear('M81 121Q-6 45 13 118Q24 146 71 143','#adfaff'));
+  if(a==='m') back+=mirror(path('M91 77Q97 37 74 21','none',ink,5)+oval(74,21,8,8,gold,ink));
+  if(a==='w') back+=mirror(path('M100 75Q103 25 69 29','none','#60cfff',11)+oval(64,33,10,9,'#bff5ff'));
+  const body=oval(100,115,65,58,c,ink,4);
+  let marks='';
+  if('hofp'.includes(a)) marks=mirror(oval(77,118,32,38,white));
+  if(a==='p') marks+=mirror(oval(72,112,18,20,'#674289'));
+  if(a==='s'||a==='f'||a==='n') marks+=oval(100,135,28,18,white);
+  if(a==='s') marks+=mirror(path('M73 135L28 129M73 140L28 149','none',ink,3));
+  if(a==='n') marks+=mirror(oval(54,94,5,5,white)+oval(64,86,4,4,white));
+  if(a==='u'||a==='d') marks+=path('M85 65L100 10L115 65Z',gold,ink,4);
+  const eyes=mirror(oval(73,112,10,14,ink)+oval(71,107,4,4,white)+oval(61,132,11,6,'#ff90aa'));
+  const mouth='oh'.includes(a)?path('M89 129L111 129L100 142Z',gold,ink,3):
+    a==='x'?oval(100,135,7,8,'#ff9bbb',ink,3):path('M90 133Q97 142 100 133Q103 142 110 133','none',ink,4);
+  const feet=a==='x'?range(5).map(i=>oval(52+i*24,161,14,17,c,ink,3)).join(''):
+    mirror(oval(72,167,17,10,a==='h'?gold:c,ink,3));
+  const emblems=[
+    oval(100,79,13,13,gold)+oval(104,75,10,10,c),
+    oval(100,79,16,8,white)+oval(100,74,9,9,white),
+    star(100,79,1.25,gold),
+    ear('M87 88Q76 60 114 64Q116 91 87 88Z','#85ed74')+path('M88 87L105 72','none','#36724e',3),
+    path('M83 67L92 74L100 62L108 74L117 67L112 89H88Z',gold,ink,3),
+    mirror(oval(90,75,10,9,'#faabff',ink,2)+oval(92,87,7,6,'#fff497',ink,2)),
+    mirror(oval(73,110,23,23,'#62efff45',ink,5))+path('M96 110H104M130 139Q157 163 160 127V58H170','none',ink,8)+path('M130 139Q157 163 160 127V58H170','none','#ffae44',4),
+    mirror(oval(85,79,8,8,'#9ffaff',white,2))+oval(100,68,11,11,'#8becff',white,2)
+  ];
+  const crest=(emblems[p.family]||[heart,star,gleam][p.family%3](100,79,1.2,trim))+gleam(96,75,.55);
+  const rank=['',mirror(gleam(30,65,1.2,gold)),oval(100,20,49,10,'none','#ffdc52',6)+gleam(53,18),
+    path('M73 40L61 8L86 22L100 2L114 22L139 8L127 40Z',gold,ink,3)+heart(100,24,.85)][p.tier];
+  const tag=oval(100,169,10,9,gold,ink,2)+oval(100,169,6,5,`hsl(${id*137.51%360} 83% 56%)`);
+  return svg(back+body+marks+feet+eyes+mouth+crest+rank+tag,'0 -3 200 192');
+}
+
 function icon(name) {
   const bag = path('M19 33H81L91 89H9Z','#ff70aa',ink,5)+path('M34 40V27A16 16 0 0 1 66 27V40','none',ink,6)+heart(50,60,1.7,white);
   return svg(({
@@ -710,6 +1022,86 @@ function stage() {
   return svg(defs+rect(0,0,1440,900,'url(#sky)')+skyline+wall+people+runway+ropes+beams+lights,'0 0 1440 900','preserveAspectRatio="none"');
 }
 
+// RR-REQ-019 to 023. A page is presentation-only. Only Bring and Go solo
+// enter the saved run through the regular transaction handler.
+let family=-1, pageIndex=0, viewed=-1;
+const canChoose=s=>s.book && !s.look.length && s.redo===-1;
+function powerText(id) {
+  const p=collection[id];
+  return `${p.power} • Show matches for ${p.tier?'the next '+powerUses(id)+' picks':'one pick'}.`;
+}
+function bookIcon() {
+  return svg(path('M5 21Q26 11 50 25Q74 11 95 21V87Q73 77 50 90Q27 77 5 87Z','#b88cff',ink,5)+
+    path('M10 13Q33 5 50 23Q67 5 90 13V77Q63 70 50 86Q37 70 10 77Z','#fff2cb',ink,4)+
+    path('M50 23V81','none',ink,3)+heart(32,46,1.1)+star(71,45,1.4));
+}
+function openBook() {
+  family=state.pack.length?-1:0;
+  pageIndex=0;
+  viewed=state.pet>=0?state.pet:state.pack.at(-1)??-1;
+  if(viewed>=0) pageIndex=Math.floor((state.pack.length-1-state.pack.indexOf(viewed))/4);
+  panel='book';
+  feedback='';
+  savedFocus='[data-action=book]';
+  showBook();
+}
+function showBook(focus='') {
+  const s=state, mine=family===-1;
+  const pages=mine?Math.max(1,Math.ceil(s.pack.length/4)):categories.length;
+  const ids=mine?[...s.pack].reverse().slice(pageIndex*4,pageIndex*4+4):range(4).map(t=>family+100*t);
+  if(!ids.includes(viewed)) viewed=ids.find(id=>s.pack.includes(id))??ids[0]??-1;
+  const active=collection[viewed], ownedPet=s.pack.includes(viewed);
+  const cards=ids.map(id=>{
+    const p=collection[id], have=s.pack.includes(id);
+    return button('inspect',`<small>${p.rarity}</small>${petArt(id)}<b>${have?p.name:'Locked'}</b>`,id,
+      `stamp tier${p.tier} ${have?'':'locked'}`,`aria-pressed="${id===viewed}"`);
+  }).join('');
+  const options=categories.map((c,i)=>`<option value="${i}" ${i===family?'selected':''}>${c.name} • ${s.pack.filter(id=>id%100===i).length}/4</option>`).join('');
+  const theme=themeOf(s);
+  let detail='<p>Win your first prize box to hatch a pet!</p>';
+  if(active) {
+    detail=`<div class="bio"><h3>${ownedPet?active.label:'Mystery pet'} · ${active.category}</h3>
+      <details class="petStory"><summary>${ownedPet?'About '+active.name:'How to unlock'}</summary>
+      ${ownedPet?active.story+' Favorite treat • '+active.treat+'.':'Hatch an egg to discover this pet.'}</details>
+      <strong>${powerText(viewed)}</strong>
+      ${ownedPet?`<div class="gift">${svg(charmArt(viewed,theme))}${charmFor(viewed,theme).label} • +10</div>`:''}</div>`;
+  }
+  dialog.className='album';
+  dialog.innerHTML=`<div class="bar"><h2 id="heading">Pet Collection Book</h2>${button('close','×','','close','aria-label="Close"')}</div>
+    <div class="albumCount">${s.pack.length} / 400 collected · 100 categories</div>
+    <div class="bookEvent">${!s.pack.length?'Hatch an egg to unlock your first pet':title()+' · '+(canChoose(s)?'Pick your runway pet':'Browse your pets')}</div>
+    <div class="bookTabs">${button('mine','My pets','','secondary',`aria-pressed="${mine}"`)}
+      <select aria-label="Pet category" id="category"><option disabled ${mine?'selected':''}>All categories</option>${options}</select>
+    </div>
+    <div class="leaves">${cards}</div>
+    <div class="pageNav">${button('page','‹',-1,'secondary','aria-label="Previous page"')}
+      <span>${mine?'My pets':categories[family].name} · ${(mine?pageIndex:family)+1} / ${pages}</span>
+      ${button('page','›',1,'secondary','aria-label="Next page"')}</div>
+    <div role="status">${detail}</div>
+    <div class="actions">${canChoose(s)&&s.pack.length?button('pet','Go solo',-1,'secondary')+
+      (ownedPet?button('pet','Bring '+active.name,viewed):''):button('close','Back to runway')}</div>`;
+  if(!dialog.open) dialog.showModal();
+  $('#category').onchange=e=>{
+    family=Number(e.target.value);
+    viewed=-1;
+    showBook('#category');
+  };
+  if(focus) dialog.querySelector(focus)?.focus({preventScroll:true});
+  else dialog.scrollTop=0;
+}
+function turnPage(action,value,selector) {
+  if(action==='inspect') viewed=value;
+  else {
+    viewed=-1;
+    if(action==='mine') { family=-1; pageIndex=0; }
+    else if(family<0) {
+      const pages=Math.max(1,Math.ceil(state.pack.length/4));
+      pageIndex=(pageIndex+value+pages)%pages;
+    } else family=(family+value+categories.length)%categories.length;
+  }
+  showBook(selector);
+}
+
 // Browser controller. RR-REQ-001 to 013. Do not display rewards until saved.
 const $ = sel => document.querySelector(sel);
 const game = $('#game'), dialog = $('dialog');
@@ -754,13 +1146,20 @@ function header() {
 }
 function choices() {
   const s=state, n=s.look.length, hint=hintOn(s);
+  if(s.ready===false) return `<section class="results"><h2 id="pick">Who’s coming with you?</h2>
+    <p>Choose one pet for ${title()} before picking your outfit.</p>
+    <div class="actions">${button('pet','Go solo',-1,'secondary')}${button('book',bookIcon()+'Choose a pet')}</div></section>`;
   const count=s.pairs[n].filter(id=>fits(s,n,id)).length;
   const free=count===5;
   const tools=[];
   if (n===0 && s.boost===-1) tools.push(button('boosts',icon('boost')+'Advantages','','boost'));
   if (s.boost!==-1) tools.push(`<span class="badge">${boosts[s.boost][0]}</span>`);
   if (!free && s.boost===0 && s.peek===-1) tools.push(button('peek','Show matches','','boost',disabled(hint)));
-  if (!free && s.pet>=0 && s.petHint===-1) tools.push(button('hint',petArt(s.pet)+'Pet hint','','boost',disabled(hint)));
+  if (!free && s.pet>=0 && s.petHint===-1) {
+    const uses=Math.min(5-n,powerUses(s.pet));
+    tools.push(button('hint',petArt(s.pet)+`<span>Pet power<small>${uses} ${uses===1?'pick':'picks'}</small></span>`,'','boost',disabled(hint)));
+  }
+  if(remaining(s)) tools.push(`<span class="badge">Power • ${remaining(s)} left</span>`);
   const opts = s.pairs[n].map((id,i)=>{
     const match = hint && fits(s,n,id);
     return button('pick',`<span class="number">${i+1}</span>
@@ -769,7 +1168,7 @@ function choices() {
   }).join('');
   return `<aside>${tools.join('')}</aside><section class="picker" aria-label="Outfit choices">
     <div id="pick"><h2>Choose your ${slots[n]} <span>${n+1} / 5</span></h2>
-    <p class="guide">${free?'All five fit! Pick your favorite. +20 points':`${count} styles fit • ${resultOf(s)} / 100 so far`}</p></div>
+    <p class="guide">${free?'All five fit! Pick your favorite. +20 points':`${count} styles fit • ${points(s,s.look)} outfit points`}${petBonus(s)?' · Pet +10':''}</p></div>
     <div class="options">${opts}</div></section>`;
 }
 function results() {
@@ -778,7 +1177,7 @@ function results() {
   let next='', detail='';
   if (!p) {
     next=button('again','Try again');
-    detail=`${score/20} of 5 fit. Get 100 to dance and move up!`;
+    detail=`${points(s,s.look)} outfit points${petBonus(s)?' + 10 from your pet':''}. Get 100 to dance!`;
   } else if (p.kind==='box') {
     detail=`Level ${s.level+1} unlocked! New profile ${s.level<=6?'outfit and ':''}color.`;
     next=button('open',icon('box')+'Open prize box');
@@ -786,7 +1185,7 @@ function results() {
     detail='A magical egg! Who’s inside?';
     next=button('hatch',icon('egg')+'Hatch egg');
   } else {
-    detail=p.kind==='gems'?`Prize box • +${p.id} gems!`:`${pets[p.id]}! Get one pet hint each run.`;
+    detail=p.kind==='gems'?`Prize box • +${p.id} gems!`:`${pets[p.id]} joined your book!`;
     next=(p.kind==='pet'?button('meet','Meet '+pets[p.id].split(' ')[0],'','secondary'):'')+
       button('profile','Style my profile','','secondary')+button('again',`Level ${s.level+1} →`);
   }
@@ -806,11 +1205,13 @@ function render(celebrate=false,dir='') {
   game.innerHTML=header()+`<div class="theme"><div>★ &nbsp; LEVEL ${s.level} &nbsp; ★</div><h1>${title()}</h1></div>
     <div class="rival actor"><span>${s.name} <small>• Rival</small></span>${doll(s.rival,(names.indexOf(s.name)+1)%5)}</div>
     <div class="hero actor ${dir}" role="img" aria-label="Your outfit, ${outfit(s).map((id,i)=>clothes[id][i]).join(', ')}">
-    ${doll(outfit(s),s.tone)}</div>
+    ${doll(outfit(s),s.tone,0,petBonus(s)?s.pet:-1,themeOf(s))}</div>
+    ${!celebrate && !done && s.ready!==false?button('book',bookIcon()+'Pet book','','bookButton'):''}
     ${s.pet<0?'':`<div class="pet">${petArt(s.pet)}</div>`}
     ${celebrate?confetti()+`<section class="encore"><h2>100 / 100</h2><p>Victory dance!</p>${button('skip','Skip dance','','secondary')}</section>`:done?results():choices()}
     ${warning?`<div class="warning">${warning}</div>`:''}`;
   if (panel) show(panel);
+  else if(s.ready===false) openBook();
   if (celebrate) {
     $('#spoken').textContent='Perfect score! Up you go! Time to dance.';
     $('[data-action=skip]').focus({preventScroll:true});
@@ -833,7 +1234,7 @@ function profile() {
   <div class="tones">${skin.map((c,i)=>button('tone','',i,'',`aria-label="Skin tone ${i+1}" aria-pressed="${i===s.tone}" style="background:${c}"`)).join('')}</div></div>
   <div>${picker}</div></div>
   ${total?`<div class="actions">${button('wear','Wear '+themes[last],last)}${tintButton('‹',s.tint===0?total:s.tint-1)} Color ${s.tint} ${tintButton('›',(s.tint+1)%(total+1))}</div>`:'<p>Score 100 to unlock an outfit and a new color.</p>'}
-  <h3>My pets</h3>${s.pack.length?`<p>One hint per run, even if you switch pets.</p><div class="actions">${s.pack.map(id=>button('pet',petArt(id)+pets[id],id,'secondary',disabled(s.pet===id))).join('')}${button('pet','No pet',-1,'secondary',disabled(s.pet===-1))}</div>`:'Hatch a pet from your first prize box.'}`;
+  <h3>My pets</h3>${button('book',bookIcon()+`Pet book • ${s.pack.length} / 400`,'','secondary')}`;
 }
 function show(which) {
   const s=state;
@@ -844,9 +1245,12 @@ function show(which) {
     text=`<p>${title()} · ${resultOf(s)} / 100</p>`+s.look.map((id,i)=>{
       const hit=fits(s,i,id);
       const swap=s.pairs[i].filter(piece=>fits(s,i,piece)).map(piece=>clothes[piece][i]).join(' or ');
-      return `<div class="scoreline"><b>${clothes[id][i]}</b> ${hit?'+20':' +0'}
+      const earned=pieceScore(s,i,id);
+      return `<div class="scoreline"><b>${clothes[id][i]}</b> +${earned}
+        ${earned===10?'<small>Close fit! Try one of these for 20.</small>':''}
         ${hit?'':`<small>Try ${swap}.</small>`}</div>`;
-    }).join('')+`<p>${resultOf(s)/20} ${resultOf(s)===20?'match':'matches'} × 20 points = ${resultOf(s)}</p>
+    }).join('')+`${petBonus(s)?`<div class="gift">${svg(charmArt(s.pet,themeOf(s)))}${charmFor(s.pet,themeOf(s)).label} +10</div>`:''}
+      <p>${scoreMath(s)}</p>
       <p>${s.prize?'Perfect! You unlocked the next level.':'Get 100 to move up.'}</p>`;
   } else if(which==='profile') {
     heading='My profile';
@@ -862,7 +1266,8 @@ function show(which) {
   } else {
     heading='How to play';
     text=`<p>You’re in the center. Dress for the event at the top. Tap a card or press 1–5. The arrow keys pick the first or last card.</p>
-    <p>Any hair works! At least two pieces fit each step. Mix styles and pick one. Five good picks × 20 points = 100. That unlocks a dance, a prize and the next level, even if you tie.</p>
+    <p>Any hair works! A fit earns 20. A close fit earns 10. Get 100 for a dance, prize and new level, even if you tie.</p>
+    <p>Pick a pet from your book before you start. Its event item adds 10 points, up to 100. Tap Pet power once after hair to reveal matches. Each new egg unlocks a different pet.</p>
     <p>Beat your computer rival to earn 5 gems at any score. Spend gems on profile looks or choose one advantage before your first pick.</p>
     <p>${temporary?'Keep this tab open. Your game won’t save.':
       'Keep playing in this browser and file. Clearing browser data may erase your game.'}</p>`;
@@ -873,11 +1278,12 @@ function show(which) {
 }
 
 // RR-REQ-017, 018. The pet is already saved. Animation and replay never write.
-const stories=[
-  ['Moonbeam magic','Luna collects shiny buttons and naps in the pockets of ball gowns.','Favorite treat • Blueberry stars'],
-  ['Cloud hopping','Pip bounces from cloud to cloud, leaving tiny rainbow paw prints.','Favorite treat • Carrot cupcakes'],
-  ['Starlight sparks','Nova sneezes glitter whenever the runway lights turn on.','Favorite treat • Toasted marshmallows']
-];
+function scoreMath(s) {
+  const base=points(s,s.look);
+  if(petBonus(s)) return base===100?'100 outfit points • Pet bonus capped at 100':`${base} + 10 = ${resultOf(s)}`;
+  if(s.look.some((id,i)=>pieceScore(s,i,id)===10)) return `Outfit score • ${base}`;
+  return `${base/20} ${base===20?'match':'matches'} × 20 points = ${base}`;
+}
 function petStage(heading,body) {
   dialog.className='nursery';
   dialog.innerHTML=`<h2 id="heading" tabindex="-1">${heading}</h2>${body}`;
@@ -903,10 +1309,10 @@ function revealPet() {
   panel='meet';
   savedFocus='[data-action=meet]';
   const id=state.prize.id;
-  const [power,story,treat]=stories[id];
-  petStage('Meet '+pets[id]+'!',`<div class="portrait">${petArt(id)}</div><h3>${power}</h3>
-    <p>${story}</p><p>${treat}</p>
-    <div class="talent">Tap Pet hint once per run to see which pieces fit. Try it after you pick your hair!</div>
+  const p=collection[id];
+  petStage('Meet '+pets[id]+'!',`<div class="portrait">${petArt(id)}</div><h3>${p.rarity} · ${p.category}</h3>
+    <p>${p.story}</p><p>Favorite treat • ${p.treat}</p>
+    <div class="talent">${powerText(id)} Tap Pet power once per run. Your pet also brings a +10 item for the event!</div>
     <div class="actions">${button('showHatch','Replay hatch','','secondary')}${button('close','Back to runway')}</div>`);
   chime([523,784,988,1046]);
 }
@@ -973,6 +1379,8 @@ async function act(action,value,selector) {
   if(action==='meet') return revealPet();
   if(action==='showHatch') return hatchScene();
   if(game.classList.contains('celebrate')) return;
+  if(action==='book') return openBook();
+  if(['page','mine','inspect'].includes(action)) return turnPage(action,value,selector);
   if(['help','profile','shop','boosts','score'].includes(action)) {
     savedFocus=selector;
     return show(action);
@@ -1007,23 +1415,25 @@ async function act(action,value,selector) {
     }
     if(['pick','open','hatch','again','boost','buy'].includes(action)) blockedUntil=performance.now()+360;
     const n=state.look.length, done=n===5, win=done && resultOf(state)===100;
-    if(action==='boost') closePanel();
+    if(action==='boost' || action==='pet') closePanel();
     feedback=action==='buy'?'Outfit unlocked!':action==='wear'?'Outfit on your profile!':'';
     if(action==='wear' && panel==='shop') panel='profile';
     let msg='';
     if(action==='pick') {
       if(state.redo===n) msg='Second chance! Pick the match.';
       else if(state.fixes.length>prev.fixes.length) msg='Magic fixed your '+slots[n-1]+'!';
-      else if(!done) msg=clothes[state.look[n-1]][n-1]+(fits(state,n-1,state.look[n-1])?' +20!':' • 0 points');
+      else if(!done) msg=clothes[state.look[n-1]][n-1]+' +'+pieceScore(state,n-1,state.look[n-1]);
     }
     if(action==='again') msg='Level '+state.level+' • '+title();
     if(action==='boost') msg=boosts[value][0]+' ready!';
+    if(action==='pet' && state.pet>=0) msg=charmFor(state.pet,themeOf(state)).label+' +10!';
     if(action==='hint' || action==='peek') msg='Look for the stars!';
     const dance=action==='pick' && win && !reduced.matches;
     render(dance,action==='pick'&&!done?(value?'goRight':'goLeft'):'');
     chime(dance?[523,659,784,1046,784,1046]:action==='hatch'||action==='open'?[660,880,1100]:[440+55*n,660+55*n]);
     if(dance) return announce('');
     if(action==='hatch') return reduced.matches?revealPet():hatchScene();
+    if(panel==='book') return announce('');
     if(panel) {
       (dialog.querySelector(selector+':not(:disabled)')||dialog.querySelector('.back')).focus({preventScroll:true});
     } else {
