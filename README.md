@@ -1,34 +1,28 @@
 # Runway Realistic
 
-**[Play Runway Realistic](https://xasmodeanx.github.io/runway-realistic/)**
+[Play online](https://xasmodeanx.github.io/runway-realistic/) or open **Runway Realistic.html** in Chrome. No installation is needed to play. Online and offline saves are separate. Keep the same browser profile and location. If the game warns that it cannot save, keep the tab open.
 
-Dress for the event at the top of the runway. Pick one of five cards by tapping it or pressing 1–5. The arrow keys choose the first and last cards. Take your time.
+## Your first 100
 
-- Any hairstyle works. At least two choices fit each step. Mix pieces from different looks. A petal skirt works for both Princess Party and Fairy Forest.
-- Each piece that fits earns 20 points. A close fit earns 10. Check **My score** for your breakdown. Reach 100 to launch into a victory dance, open a prize box and unlock the next level. A perfect tie counts.
-- Beat your computer rival to earn five gems, even if you need to try the level again. Rivals can score 100, but never twice in a row.
-- Spend gems on profile outfits in the shop or choose an advantage before the first pick. You can always play for free.
-- With reduced motion enabled, the game shows the result immediately. Choose **Play dance** or **Replay hatch** to watch the animation.
+Read the theme above the runway. Tap one of five cards or press 1–5. Left and right arrows choose the first and last cards. Pick hair, a top, bottoms, shoes and an accessory. Any hair works. At least two cards fit at each other step. You can mix collections. A petal skirt works at Princess Party and in Fairy Forest.
 
-## Pet Collection Book
+A fit earns 20, a close fit earns 10 and a miss earns zero. Five fits give you 100. With a pet, four fits and a close fit also work. The event item adds 10 once, up to 100. At 90 solo, retry the same level. You still earn gems if you beat your rival. Open **My score** after the run to see what worked and what to try next.
 
-Hatch an egg to add a new companion. Find 400 pets in 100 categories, from Leaf and Castle to Fairy, Scuba and Underwater. Eggs never repeat a pet. A complete book earns gem prizes instead.
+- Beat the computer rival for five gems. A tie earns no bonus. A rival can score 100 but never on consecutive new runs.
+- Reach 100, even in a tie, to launch, dance, claim a box and unlock the next level. With reduced motion, choose **Play dance** or **Replay hatch** to watch.
+- Open your first box and hatch a pet. Later boxes give gems or a new pet until the book is full. Collect 400 pets across 100 categories.
+- Before another runway choose a pet or **Go solo**. After hair use **Pet power** once. Regular, Rare, Ultra Rare and Legendary pets highlight up to one, two, three and four clothing picks respectively. You can bring the same pet again.
+- Play free or choose one advantage before the first pick. Shop looks and unlocked colors are for your saved profile.
 
-Before your first pick, open **Pet book** and tap any unlocked pet. Choose **Bring** to take it on the runway or **Go solo**. You can bring the same pet again next round. Each pet wears its own colors and gives you an outfit item for the event. A jeweled brooch for Princess Party changes to a flower charm for Fairy Forest. The item adds 10 points once per round, so 90 becomes 100. The total stops at 100.
+## Project guide
 
-After choosing hair, tap **Pet power** once to reveal which pieces fit. Use it early to cover more of the remaining picks.
+Use the [main branch](https://github.com/xasmodeanx/runway-realistic/tree/main) for editable source, tests and living documentation. To get that branch directly, run `git clone --branch main https://github.com/xasmodeanx/runway-realistic.git`. GitHub Pages serves the [distribution branch](https://github.com/xasmodeanx/runway-realistic/tree/gh-pages).
 
-| Rarity | Power | Consecutive picks |
-|---|---|---|
-| Regular | Style Scout | 1 |
-| Rare | Double Vision | 2 |
-| Ultra Rare | Triple Spark | 3 |
-| Legendary | Runway Magic | 4 |
+Run `node build.js` to regenerate the offline file. See [contributor instructions](AGENTS.md) for checks and [browser setup](tests/qa-browser/README.md) for test tools. A local rebuild does not publish the game.
 
-## Saving and offline play
-
-Progress stays in this browser. The website and a downloaded copy have separate saves. You can download [index.html](index.html) and open it in Chrome to play offline. Keep the same browser profile and file location. Clearing browser data can erase progress.
-
-## Source
-
-The game, artwork and styles are all in [index.html](index.html). No install or build step is required. See [AGENTS.md](AGENTS.md) for testing and publishing details.
+| Question | Start here |
+|---|---|
+| Who plays, and what do they experience? | [Scenarios](CONOPS.md) · [Players](AUDIENCE.md) · [Voice](VOICE.md) |
+| What must work? | [Limits](CONSTRAINTS.md) · [Requirements](REQUIREMENTS.md) · [Design](ARCHITECTURE.md) |
+| How do we check it? | [Traceability](TRACEABILITY.md) · [Verification](VERIFICATION.md) · [Browser plan](tests/qa-browser/runway/QA_PLAN.md) |
+| What shipped and what remains? | [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Release](RELEASE.md) · [Maintenance](SUSTAINMENT.md) |

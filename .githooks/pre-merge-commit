@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+echo "Review the complete merge result and its parents with --no-commit before committing." >&2
+exit 1

@@ -1,17 +1,15 @@
 # Working on Runway Realistic
 
-This is a single-player fashion game. Read the [player guide](README.md) for scoring, saves and controls.
+This is a single-player fashion game. Work from `main` in `xasmodeanx/runway-realistic`. Keep game source, tests, fixtures and project documentation together. Only project-specific instructions belong here. Keep private tooling, its instructions and local review records outside the tracked files. Use a working branch and a pull request targeting `main` for subsequent changes. Publishing to `gh-pages` is a separate step.
 
-## Run and edit
+Open **Runway Realistic.html** in Chrome. Tap a card or press 1–5. For a scoring example, four fits and a close fit give 90 points. Bringing a matching pet item raises that to 100. Check the [player guide](README.md) for controls and [verification](VERIFICATION.md) for expected outcomes.
 
-Open index.html in Chrome. The file includes the CSS, game rules, SVG illustrations, stage and browser controls. It has no external runtime packages. Keep the file self-contained so a downloaded copy works offline.
+Always reconcile the entire living documentation baseline **before every commit**. Keep the decisions and affected records current as work proceeds. A pending update, missing check or unresolved inconsistency blocks the commit. Never commit first and plan a documentation follow-up.
 
-For a disposable rules check in the game’s browser console, run `resultOf(play(start(() => 0.3), 'pick', 0))`. Expect 20. This creates a separate round in memory without changing the saved game.
+1. Start with [current work](ROADMAP.md) and the [project index](README.md). Check the actual branch, destination, local edits and intended scope. Preserve unrelated work.
+2. Compare the change with S1–S4, audience, voice and constraints. Reconcile requirements, acceptance, architecture, source, tests, fixtures, browser plan, operating instructions and release history. Keep IDs stable. Update [traceability](TRACEABILITY.md) in both directions. Review unchanged records and record why they still apply. Keep future work separate from shipped behavior.
+3. Edit source files. Run `node build.js` after runtime edits. Never edit generated HTML or the historical fixture by hand. Run `python -IB tools/baseline.py check` for links and `python -IB tools/baseline.py test` for an isolated rebuild and regression. See [setup](SUSTAINMENT.md).
+4. Review the entire proposed change and history for secrets and unintended material. Stage only intended paths. Run `python -IB tools/baseline.py staged`. Have a separate reviewer compare that exact tree with the intended behavior, affected documents, evidence and tests. Resolve findings and repeat after edits.
+5. After independent clearance, record it using `python -IB tools/baseline.py review --tree TREE_ID --note "Reviewer, scope, outcome and unchanged records"`. Keep the note local. Run `python -IB tools/baseline.py guard` before committing. Check the resulting tree against the reviewed tree. Never bypass a failed check. Recheck before any approved push or merge.
 
-## Test
-
-Use a fresh browser profile. Check keyboard and touch input on a desktop and a 320 × 568 viewport. Pick once, reload and verify the second choice appears. Check both a perfect tie and an 80–60 win against the rules in the player guide. Replaying the dance must leave rewards unchanged. Open a box once, hatch any egg, change the profile and confirm the next round keeps it.
-
-## Publish
-
-GitHub Pages serves the root of the gh-pages branch. Keep .nojekyll and index.html at the root. Changes pushed to this branch can immediately become public. Verify the anonymous play link and compare the deployed HTML with the tested file.
+The check can find missing links and stale test evidence. It cannot decide whether a statement is true or whether review actually happened. A release requires separate authorization and [release checks](RELEASE.md).

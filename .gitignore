@@ -1,0 +1,8 @@
+/runway-realistic/
+node_modules/
+__pycache__/
+*.log
+.env
+.env.*
+/SESSION_STATE.md
+/test-results/
