@@ -10,8 +10,13 @@ import subprocess
 import tempfile
 
 ROOT = Path.cwd()
-DOCS = ('README AGENTS CONOPS AUDIENCE VOICE CONSTRAINTS REQUIREMENTS ARCHITECTURE '
-        'TRACEABILITY VERIFICATION ROADMAP CHANGELOG RELEASE SUSTAINMENT').split()
+DOCS = 'README AGENTS TRACEABILITY CHANGELOG RELEASE SUSTAINMENT'.split()
+INVENTORY = 'docs/evidence/expected-ids.txt'
+GUIDE = 'docs/engineering/'
+PAGES = 'index CONOPS AUDIENCE VOICE CONSTRAINTS REQUIREMENTS ARCHITECTURE VERIFICATION ROADMAP'.split()
+DOCUMENTS = ([d + '.md' for d in DOCS] + [GUIDE + d + '.md' for d in PAGES]
+             + ['docs/history/pet-book.md', 'tests/qa-browser/README.md',
+                'tests/qa-browser/runway/QA_PLAN.md'])
 SUITES = ('rules', 'pets', 'browser', 'book', 'compat')
 FIXTURE = 'tests/fixtures/ecfc424.html'
 OUTPUT = 'Runway Realistic.html'
@@ -30,23 +35,32 @@ def git(*args):
 
 
 def folder_files():
-    names = [d + '.md' for d in DOCS] + SOURCE + list(CONTROLS)
+    names = DOCUMENTS + SOURCE + list(CONTROLS)
     names += [f'tests/{case}.js' for case in SUITES]
-    names += [OUTPUT, FIXTURE, 'tests/qa-browser/README.md', 'tests/qa-browser/runway/QA_PLAN.md']
+    names += [OUTPUT, FIXTURE, INVENTORY]
     for name in names:
         path = ROOT / name
         require(path.resolve() == path and path.is_file(), f'Missing or redirected {name}')
         yield name
 
 
-def read_rows(path, count):
+def read_rows(path, count, pattern=IDENT):
+    """Select the rows owned by this ID family, excluding history and other tables."""
     rows = {}
     for line in path.read_text(encoding='utf8').splitlines():
-        if not line.startswith('| RR-'):
+        if not line.startswith('| '):
+            continue
+        key = line.split('|')[1].strip()
+        if key.startswith('RR-'):
+            allowed = [IDENT]
+            if path.name == 'VERIFICATION.md':
+                allowed += [r'RR-(?:T|R|VAL-)\d+']
+            require(any(re.fullmatch(p, key) for p in allowed),
+                    f'Malformed ID in {path.name}: {key}')
+        if not re.fullmatch(pattern, key):
             continue
         fields = [i.strip() for i in line.strip('|').split('|')]
-        key = fields[0]
-        require(re.fullmatch(IDENT, key) and len(fields) == count and all(fields)
+        require(len(fields) == count and all(fields)
                 and key not in rows, f'Invalid or duplicate row in {path.name}: {key}')
         rows[key] = fields[1:]
     return rows
@@ -56,34 +70,68 @@ def check(base):
     def read(name):
         return (base / name).read_text(encoding='utf8')
 
-    for name in [d + '.md' for d in DOCS] + SOURCE + [
-            'tests/qa-browser/README.md', 'tests/qa-browser/runway/QA_PLAN.md',
-            *CONTROLS, FIXTURE, OUTPUT]:
+    for name in DOCUMENTS + SOURCE + [*CONTROLS, FIXTURE, OUTPUT, INVENTORY]:
         require((base / name).is_file() and read(name).strip(), f'Missing {name}')
     for doc in base.rglob('*.md'):
         for href in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf8')):
-            if not href.startswith(('https://', '#')):
-                target = (doc.parent / href.split('#')[0]).resolve()
+            if not href.startswith('https://'):
+                filename, _, anchor = href.partition('#')
+                target = (doc.parent / filename).resolve() if filename else doc
                 require(target.is_relative_to(base) and target.is_file(),
                         f'Broken link in {doc.name}: {href}')
-    rules = read_rows(base / 'REQUIREMENTS.md', 4)
-    cases = read_rows(base / 'VERIFICATION.md', 5)
+                if anchor and target.suffix == '.md':
+                    titles = re.findall(r'^#{1,6} (.+)$', target.read_text(encoding='utf8'), re.M)
+                    anchors = {re.sub(r'[^\w -]', '', s.lower()).replace(' ', '-') for s in titles}
+                    require(anchor in anchors, f'Broken heading in {doc.name}: {href}')
+    for target in ('index.md', 'CONOPS.md#scenarios'):
+        require(f']({GUIDE}{target})' in read('README.md'), f'Missing player guide route: {target}')
+    require(read('AGENTS.md').splitlines().count('## Engineering workflow') == 1,
+            'Expected one Engineering workflow in AGENTS.md')
+    guide = base / GUIDE
+    rules = read_rows(guide / 'REQUIREMENTS.md', 4)
+    report = guide / 'VERIFICATION.md'
+    cases = read_rows(report, 5)
+    procedures = read_rows(report, 4, r'RR-T\d+')
+    trials = read_rows(report, 5, r'RR-VAL-\d+')
+    results = read_rows(report, 8, r'RR-R\d+')
+    scenarios = set(read_rows(guide / 'CONOPS.md', 6, r'S\d+'))
+    require({'S1', 'S2', 'S3', 'S4'} <= scenarios == {t[0] for t in trials.values()},
+            'Every scenario needs a validation case')
+    require({r[0] for r in results.values()} == procedures.keys() | trials.keys(),
+            'Every case needs a result, including failures or pending checks')
+    require(all(r[5] in {'pass', 'fail', 'blocked', 'not-run'} for r in results.values()),
+            'Invalid result status')
+    for doc in ('AUDIENCE', 'VOICE'):
+        covered = set(re.findall(r'^\| (S\d+) \|', read(GUIDE + doc + '.md'), re.M))
+        require(covered == scenarios, f'Check scenario coverage in {doc}')
+    expected = {key: set() for key in rules}
+    for code, (needs, _, _) in procedures.items():
+        for need in needs.split(', '):
+            require(need in rules, f'{code} points to unknown requirement {need}')
+            expected[need].add(code)
+    for key, (origin, codes, _, evidence) in cases.items():
+        require(origin.split()[0] in scenarios, f'{key} missing scenario')
+        covered = set(codes.split(', '))
+        require(covered == expected.get(key), f'{key} case mismatch')
+        cited = set(re.findall(r'RR-R\d+', evidence))
+        require(cited == {rid for rid, row in results.items() if row[0] in covered},
+                f'{key} result mismatch')
     links = read_rows(base / 'TRACEABILITY.md', 6)
-    required = {f'RR-REQ-{n:03d}' for n in range(1, 37)}
-    require(required <= rules.keys() and rules.keys() == cases.keys() == links.keys(),
+    required = {f'RR-REQ-{n:03d}' for n in range(1, 41)}
+    inventory = read(INVENTORY).splitlines()
+    require(all(re.fullmatch(IDENT, key) for key in inventory)
+            and len(set(inventory)) == len(inventory) and required <= set(inventory),
+            'Missing, malformed or duplicate baseline ID in inventory')
+    require(set(inventory) == rules.keys() == cases.keys() == links.keys(),
             'Requirements, verification and traceability must cover the same IDs')
-    design = read('ARCHITECTURE.md')
+    design = read(GUIDE + 'ARCHITECTURE.md')
     refs = re.findall(IDENT, design)
     require(sorted(refs) == sorted(rules), 'Design must assign each ID to one primary section')
     sources, tests = set(), set()
     for key, (section, source, anchor, test, assertion) in links.items():
         require(re.search(r'\bshall\b', rules[key][0]), f'{key} needs a formal requirement')
-        scenario = cases[key][0]
-        for doc in ('CONOPS', 'AUDIENCE', 'VOICE'):
-            require(re.search(r'\b' + re.escape(scenario) + r'\b', read(doc + '.md')),
-                    f'{key} missing {scenario} in {doc}')
-        segments = design.split('\n## ' + section + '\n')
-        require(len(segments) == 2 and key in segments[1].split('\n## ')[0], f'{key} design mismatch')
+        segments = design.split('\n### ' + section + '\n')
+        require(len(segments) == 2 and key in segments[1].split('\n### ')[0], f'{key} design mismatch')
         for ref, needle, index in ((source, anchor, sources), (test, assertion, tests)):
             match = re.fullmatch(r'\[([^]]+)\]\(\1\)', ref)
             require(match and re.fullmatch(r'`[^`]+`', needle), f'{key} invalid anchor')

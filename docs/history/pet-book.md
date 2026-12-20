@@ -1,4 +1,6 @@
-# Runway Realistic verification
+# Historical evidence from cbf8b1f
+
+These are the observations and labels inherited from `git show cbf8b1f:VERIFICATION.md`. They apply only to the earlier inputs. For current cases, gaps and observed outcomes use the [verification record](../engineering/VERIFICATION.md). Links below now follow the current project paths.
 
 Pet book publication · gh-pages fdb57d286f650e4d0a2e2c2ba2fb9512a9a42308. Public Chrome returned HTTP 200 with the tested file hash. After a 100–80 win, Aloe hatched and brought a seashell pin for Beach Day. Selection survived reload, earned 10 points and activated Triple Spark. Both unauthenticated checkouts matched. Version 1 and 2 tab isolation passed locally in tests/compat.js.
 
@@ -6,9 +8,9 @@ Five-choice publication · gh-pages ecfc4242dbe0e9c5256e6879f322a54789ad5f2a. Fr
 
 Original publication · gh-pages 80ded1a09aba9798ed4ac670b901eac7e04180c2. The public URL returned HTTP 200 and the tested HTML bytes. In a fresh Chrome session at 320 × 568, the first keyboard choice survived reload and a tap advanced to pick three. Both standard and recursive public clones matched the tested file. Local and hosted progress are separate.
 
-Local regression on 2026-12-18 used an isolated Git index without the public checkout. The exact rebuild matched the SHA-256 in [release](RELEASE.md). All five suites passed on Windows with Node 24, Playwright 1.62.1 and Chrome 157. This run includes independent expected points for 3,125 outfits in one sample per event, version 1 migration, explicit reduced-motion playback and the 11 additional acceptance rows. No new publication was tested.
+Local regression on 2026-12-18 used an isolated Git index without the public checkout. The exact rebuild matched the SHA-256 in [release](../../RELEASE.md). All five suites passed on Windows with Node 24, Playwright 1.62.1 and Chrome 157. This run includes independent expected points for 3,125 outfits in one sample per event, version 1 migration, explicit reduced-motion playback and the 11 additional acceptance rows. No new publication was tested.
 
-The publication notes above are historical observations. The original 25 rows retain the pet book build’s recorded outcomes. See the [case index](TRACEABILITY.md) for precise checks, the [browser plan](tests/qa-browser/runway/QA_PLAN.md) for manual steps and the [roadmap](ROADMAP.md) for open playtesting, physical phone and assistive checks. Browser tests use desktop Chrome on Windows with emulated touch. A screenshot alone does not establish visual correctness.
+The publication notes above are historical observations. The original 25 rows retain the pet book build’s recorded outcomes. See the [case index](../../TRACEABILITY.md) for precise checks, the [browser plan](../../tests/qa-browser/runway/QA_PLAN.md) for manual steps and the [roadmap](../engineering/ROADMAP.md) for open playtesting, physical phone and assistive checks. Browser tests use desktop Chrome on Windows with emulated touch. A screenshot alone does not establish visual correctness.
 
 | ID | Scenario | Acceptance exercise | Owner | Evidence |
 |---|---|---|---|---|
