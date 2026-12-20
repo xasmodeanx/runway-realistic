@@ -9,9 +9,9 @@ The shipped page embeds the game rules, catalogue, UI, SVG artwork and CSS. It h
 ## Before an approved release
 
 1. Confirm the target branch, expected remote revision and publication scope. A push to the Pages branch can immediately change the live game. Complete the [baseline review](AGENTS.md) first.
-2. Build from a clean candidate. Compare the output byte for byte, inventory shipped components and dependencies, run the full [acceptance plan](VERIFICATION.md) and inspect a clean offline launch. Review changes in save compatibility and any open device checks.
+2. Build from a clean candidate. Compare the output byte for byte, inventory shipped components and dependencies, run the full [acceptance plan](docs/engineering/VERIFICATION.md) and inspect a clean offline launch. Review changes in save compatibility and any open device checks.
 3. Review the complete outgoing history and public files for unintended content. Stage only the approved distribution. Check the public player and contributor guides against the actual build. Preserve the prior revision and file digest.
-4. After publication verify the remote commit, fresh anonymous download, status, digest, clean checkout and browser smoke journey. Record the actual checks and new public revision here and in [verification](VERIFICATION.md). A successful push alone does not prove deployment.
+4. After publication verify the remote commit, fresh anonymous download, status, digest, clean checkout and browser smoke journey. Record the actual checks and new public revision here and in [verification](docs/engineering/VERIFICATION.md). A successful push alone does not prove deployment.
 
 ## Recovery
 

@@ -1,10 +1,10 @@
 # Public game history
 
-These are GitHub Pages revisions. See [release checks](RELEASE.md) for the current artifact and [decision history](ROADMAP.md) for the reasons behind the changes.
+These are GitHub Pages revisions. See [release checks](RELEASE.md) for the current artifact and [decision history](docs/engineering/ROADMAP.md) for the reasons behind the changes.
 
 ## fdb57d2 · Pet Collection Book
 
-Choose a companion or play solo. Collect 400 pets without repeat hatches. Rarity extends hints, close fits earn 10 and the matching event item adds 10 to a maximum of 100. Earlier saves remain readable. A successful write advances the save format to version 2. Older tabs cannot continue that save.
+Choose a companion or play solo. Collect 400 pets without repeat hatches. Rarity extends hints, close fits earn 10 and the matching event item adds 10 to a maximum of 100. Supported earlier saves can be opened. [Unfinished rounds can change score](docs/engineering/VERIFICATION.md#findings-and-gaps). A successful write advances the save format to version 2. Older tabs cannot continue that save.
 
 ## ecfc424 · Five choices
 
